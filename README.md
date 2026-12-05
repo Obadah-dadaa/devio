@@ -59,9 +59,10 @@ still visible (in English).
 
 ## Contact form
 
-There is no backend yet. After validation the form opens the visitor's email app with the message
-filled in, addressed to `obadah.dada1999@gmail.com`. Replace `sendMessage()` in `js/main.js` with a POST to the
-Laravel API when it exists.
+There is no backend. After validation the form posts to FormSubmit
+(`https://formsubmit.co/ajax/obadahdaadaa@gmail.com`), which emails each request to that inbox with
+the visitor's address as reply-to. The first submission triggers an activation email from FormSubmit:
+click its link once, and every request after that arrives. A hidden `_honey` field filters bots.
 
 ## Run locally
 

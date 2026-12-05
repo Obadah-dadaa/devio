@@ -2,7 +2,7 @@
    Devio — main script
    ========================================================= */
 
-const contactEmail = "obadah.dada1999@gmail.com";
+const contactEmail = "obadahdaadaa@gmail.com";
 const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const staggerStep = 70;
@@ -22,7 +22,7 @@ const ar = {
   navWhy: "لماذا ديفيو",
   cta: "ابدأ مشروعك",
 
-  heroKicker: "استوديو برمجيات · الإمارات العربية المتحدة",
+  heroKicker: "استوديو برمجيات · دبي",
   heroTitle: "برمجيات <em>يعتمد عليها</em> عملك.",
   heroLead: "مواقع وتطبيقات جوال وأنظمة أعمال، يصمّمها ويبنيها فريق واحد، من الفكرة الأولى إلى يوم الإطلاق.",
   heroWork: "شاهد أعمالنا",
@@ -45,7 +45,7 @@ const ar = {
   tk6: "لوحات تحكم",
   tk7: "أنظمة أعمال",
   tk8: "هوية بصرية",
-  statement: "نخطّط ونصمّم ونبني ونطلق. فريق واحد، بالعربية والإنجليزية، معك في كل خطوة.",
+  statement: "نخطّط ونصمّم ونبني ونطلق. فريق واحد، معك في كل خطوة.",
 
   svcTitle: "ماذا نبني لك",
   svcLead: "اختر ما تحتاجه. كل مشروع يصمّمه ويبنيه ويختبره ويطلقه الفريق نفسه.",
@@ -68,7 +68,7 @@ const ar = {
   mobileH: "عملك في جيب عميلك.",
   mobileP: "تطبيق يفتحه عملاؤك ليطلبوا ويحجزوا ويدفعوا ويتابعوا، مع إشعارات تعيدهم إليك.",
   mobile1: "تطبيق واحد لآيفون وأندرويد",
-  mobile2: "العربية والإنجليزية من الشاشة الأولى",
+  mobile2: "إشعارات تعيد عملاءك إليك",
   mobile3: "ننشره لك على متجر آبل ومتجر جوجل",
   softH: "استبدل جداول الإكسل والأوراق بنظام واحد بسيط.",
   softP: "نظام مبني على طريقة عملك الحالية: المخزون والفواتير والمدفوعات والتقارير في مكان واحد.",
@@ -83,7 +83,7 @@ const ar = {
   brandH: "علامة يعرفها الناس من نظرة.",
   brandP: "شعار وألوان وخطوط وقواعد استخدامها، ليبدو كل ما تنشره شبيهاً بك.",
   brand1: "شعار بكل الصيغ التي ستحتاجها",
-  brand2: "ألوان وخطوط تناسب العربية والإنجليزية",
+  brand2: "ألوان وخطوط تميّزك عن غيرك",
   brand3: "دليل هوية وقوالب للتواصل الاجتماعي والمطبوعات",
 
   procKicker: "طريقة العمل",
@@ -92,9 +92,9 @@ const ar = {
   step1H: "أخبرنا بفكرتك",
   step1P: "مكالمة قصيرة عن أهدافك وعملائك. لا تحتاج إلى أي معرفة تقنية.",
   step1G: "تحصل على خطة واضحة للنسخة الأولى",
-  step2H: "شاهدها مصمَّمة",
-  step2P: "نحوّل الخطة إلى شاشات حقيقية تتصفحها وتعدّل عليها.",
-  step2G: "تحصل على تصميم تجرّبه قبل البناء",
+  step2H: "جرّب منتجك قبل أن يُبنى",
+  step2P: "نحوّل الخطة إلى نموذج أولي تفاعلي يحاكي منتجك كما سيبدو فعلاً، تتصفحه وتعدّل عليه قبل أن تبدأ البرمجة.",
+  step2G: "تحصل على نموذج أولي تعتمده قبل البرمجة",
   step3H: "تابع بناءها",
   step3P: "عرض قصير كل أسبوع، لتوجّه العمل مبكراً ودون مفاجآت.",
   step3G: "تحصل على تقدّم فعلي كل أسبوع",
@@ -102,63 +102,61 @@ const ar = {
   step4P: "ننشره ونراقب كيف يستخدمه الناس ونواصل تطويره معك.",
   step4G: "تحصل على منتج يعمل ودعم مستمر",
 
-  workKicker: "مشروع مميّز",
-  workTitle: "تحصيلي: فواتير غير مدفوعة تتابع نفسها",
-  workLead: "تخسر الشركات أسابيع في ملاحقة المدفوعات المتأخرة. صمّمنا وبنينا وأطلقنا منتجاً يقوم بالمتابعة عنها.",
+  workKicker: "أعمالنا",
+  workTitle: "منتجات صمّمناها وبنيناها وأطلقناها",
   caseName: "تحصيلي",
-  caseLabel: "شاشات من تحصيلي",
+  latest: "الأحدث",
+  caseGo: "زُر تحصيلي",
   altDashboard: "لوحة المالك في تحصيلي: نسبة التحصيل والمستحقات ومخطط المفوتر مقابل المحصَّل",
-  altInvoices: "قائمة الفواتير المتأخرة في تحصيلي",
-  altReminders: "مركز التذكيرات في تحصيلي",
-  altAging: "تقرير أعمار الديون في تحصيلي",
-  altImport: "استيراد الفواتير من إكسل إلى تحصيلي",
-  shotDashboard: "لوحة التحكم",
-  shotInvoices: "الفواتير",
-  shotReminders: "التذكيرات",
-  shotAging: "أعمار الديون",
-  shotImport: "استيراد إكسل",
-  caseMeta: "نظام أعمال، يعمل حالياً في الإمارات",
-  caseText: "يأخذ تحصيلي فواتير الشركة مباشرة من إكسل، ويذكّر كل عميل بالبريد وواتساب قبل موعد الاستحقاق وبعده، ويعرض المستحق والمتأخر والمحصَّل في شاشة واحدة.",
+  caseMeta: "برمجيات تحصيل · الإمارات",
+  caseText: "منتج باشتراك يساعد الشركات على تحصيل مستحقاتها في موعدها. يستورد الفواتير مباشرة من إكسل، ويذكّر كل عميل بالبريد وواتساب قبل موعد الاستحقاق وبعده، ويعرض للمالك المستحق والمتأخر والمحصَّل في شاشة واحدة.",
   case1: "التذكيرات تُرسل تلقائياً كل صباح",
-  case2: "كل عميل يُذكَّر بالعربية أو الإنجليزية",
+  case2: "تسجيل الدفعة يُغلق الفاتورة",
   case3: "للمالك والمدير والموظف واجهة خاصة بكلٍّ منهم",
-  case4: "الاشتراكات تُدفع إلكترونياً بالدرهم",
   caseDidT: "ما قمنا به",
   caseDid: "تخطيط المنتج، تصميم الواجهات، البرمجة، الإطلاق وفيلم الإطلاق",
-  caseVisit: "زُر الموقع",
   caseFilm: "شاهد الفيلم (دقيقة)",
-  moreTitle: "أعمال أخرى من الاستوديو",
-  altSeva: "الصفحة الرئيسية لمتجر سيفا للأزياء",
-  altCladflo: "الصفحة الرئيسية لكلادفلو مع لوحة العملاء",
   moreVisit: "زُر الموقع",
   more1H: "متجر سيفا",
-  more1M: "متجر إلكتروني، صُمّم للسوق المصري ويعمل فيه",
-  more2M: "نظام مبيعات، صُمّم لدبي",
-  more1P: "متجر أزياء إلكتروني يختار فيه العميل اللون والمقاس ويدفع ويتابع طلبه حتى باب المنزل.",
-  more1R: "المخزون يتحدّث تلقائياً مع كل عملية بيع",
+  more1M: "متجر أزياء إلكتروني · مصر",
+  more1P: "متجر إلكتروني متكامل لعلامة أزياء في القاهرة تبيع العبايات والملابس النسائية والإكسسوارات. يتصفح العملاء أحدث المجموعات، ويختارون اللون والمقاس، ويدفعون بالطريقة التي تناسبهم، ويتابعون طلبهم حتى باب المنزل.",
+  more1G1: "الدفع عند الاستلام وفودافون كاش وإنستاباي",
+  more1G2: "المخزون والمقاسات المنتهية تتحدّث مع كل طلب",
+  more1G3: "توصيل لكل المحافظات مع تتبّع الطلب لحظة بلحظة",
+  more1D: "تصميم المتجر، وكتالوج المنتجات، والدفع، وتتبّع الطلبات، والإطلاق",
   more1Go: "زُر متجر سيفا",
   more2H: "كلادفلو",
-  more2P: "كل عميل ومتابعة ومحضر اجتماع في مكان واحد لفريق المبيعات، مع تذكيرات على التقويم.",
-  more2R: "لا متابعة تُنسى",
+  more2M: "نظام مبيعات وإدارة عملاء · دبي",
+  more2P: "مساحة عمل لفريق تطوير أعمال في دبي. ينتقل كل عميل محتمل عبر مسار مبيعات مرئي، وتتحوّل الاجتماعات إلى محاضر بقراراتها ومهامها، وتظهر المتابعات على تقويم مشترك فلا يضيع شيء.",
+  more2G1: "مسار مبيعات بالسحب والإفلات من أول تواصل حتى العميل الفعلي، مع توقّع قيمة الصفقات",
+  more2G2: "محاضر اجتماعات بقراراتها ومهامها تُصاغ من نص المكالمة",
+  more2G3: "المهام وتتبّع الوقت والفواتير ودردشة الفريق في مكان واحد",
+  more2D: "تخطيط المنتج، وتصميم الواجهات، والتطوير، والإطلاق",
   more2Go: "زُر كلادفلو",
+  altSeva: "الصفحة الرئيسية لمتجر سيفا للأزياء",
+  altCladflo: "الصفحة الرئيسية لكلادفلو مع لوحة العملاء",
 
-  whyTitle: "لماذا تختارنا الشركات",
-  whyLead: "نحن فريق صغير عن قصد. من تلتقيهم هم من يصمّمون منتجك ويبنونه.",
-  langCardT: "شاهد هذه الصفحة بالإنجليزية",
-  langCardP: "كل ما نبنيه يبدّل لغته بهذه الطريقة.",
-  why1H: "العربية والإنجليزية كما يجب",
-  why1P: "كل شاشة تُقرأ من اليمين إلى اليسار ومن اليسار إلى اليمين، وتصل الرسائل إلى عملائك بلغتهم.",
-  why2H: "تتحدث مع من يبني منتجك",
-  why2P: "بلا وسطاء. رسالتك تصل إلى المصمّم أو المبرمج مباشرة، وتحصل على جواب واضح.",
-  why3H: "ترى التقدّم كل أسبوع",
-  why3P: "عرض قصير كل أسبوع يتيح لك تغيير الاتجاه مبكراً، لا بعد صرف الميزانية.",
-  why4H: "نبقى معك بعد الإطلاق",
-  why4P: "نراقب كيف يُستخدم منتجك ونواصل تطويره معك كلما كبر عملك.",
+  whyTitle: "الفريق الذي تتعاقد معه هو من يبني مشروعك.",
+  whyLead: "ديفيو استوديو متخصص، لا وكالة متعددة الطبقات. يخطط منتجك ويصمّمه ويبنيه فريق خبير، ويبقى مسؤولاً عنه بعد الإطلاق بوقت طويل.",
+  why1H: "سريع وآمن وجاهز للنمو",
+  why1P: "نبني كل منتج على أسس متينة: سريع في التحميل، ومحميّ بالكامل، وجاهز ليتوسّع مع نمو عملك دون أن تبدأ من جديد.",
+  why2H: "تواصل مباشر مع أصحاب الخبرة",
+  why2P: "تعمل مع المصمّم والمطوّر اللذين يبنيان منتجك. قرارات أسرع، وإجابات أوضح، ولا شيء يضيع بين الوسطاء.",
+  why3H: "نطاق واضح ومراحل متفق عليها",
+  why3P: "تعرف ما سيُسلَّم ومتى قبل أن نبدأ، وترى تقدماً فعلياً كل أسبوع. لا مفاجآت في التكلفة أو المواعيد.",
+  why4H: "رعاية مستمرة بعد الإطلاق",
+  why4P: "نراقب منتجك ونصونه ونطوّره مع نمو عملك، ليبقى أداؤه قوياً بعد يوم الإطلاق بوقت طويل.",
 
   contactKicker: "تواصل معنا",
   contactTitle: "أخبرنا بفكرتك، ونريك ما يمكن تحقيقه.",
   contactLead: "اكتب لنا بضعة أسطر عمّا تريد بناءه. نردّ خلال 24 ساعة بأسئلة وخطة أولية، مجاناً.",
-  contactPlace: "نعمل مع الشركات في أنحاء الإمارات",
+  presHqT: "المقرّ الرئيسي",
+  presHq: "دبي، الإمارات العربية المتحدة",
+  presMarketsT: "عملاؤنا في المنطقة",
+  mkGulf: "دول الخليج",
+  mkEgypt: "مصر",
+  mkSyria: "سوريا",
+  contactWa: "واتساب",
   fName: "اسمك",
   fEmail: "البريد الإلكتروني",
   fNeed: "ماذا تحتاج؟",
@@ -204,24 +202,19 @@ const ui = {
     capLaunch: "It goes live, and we stay to keep improving it.",
     menuOpen: "Open menu",
     menuClose: "Close menu",
-    capDashboard: "The owner sees what is due, overdue and collected on one screen.",
-    capInvoices: "Overdue invoices, with who owes what and for how long.",
-    capReminders: "Every reminder, who it went to and when.",
-    capAging: "The aging report shows how old each debt is, client by client.",
-    capImport: "A whole sheet of invoices comes in from Excel in one go.",
     errName: "Please tell us your name.",
     errEmailEmpty: "Please add your email so we can reply.",
     errEmail: "That email address doesn't look complete.",
     errService: 'Pick the closest option, or choose "Not sure yet".',
     errMessage: "A sentence or two about your idea helps us reply properly.",
     errForm: "Please fix the highlighted fields.",
-    busy: "Opening email…",
-    sent: "Your email app should now be open with your idea ready to send. If nothing opened, write to",
-    subject: "New project idea:",
+    busy: "Sending…",
+    sent: "Thank you, your idea is on its way. We will reply within 24 hours.",
+    failed: "We couldn't send it just now. Please email us at",
   },
   ar: {
     title: "ديفيو · مواقع وتطبيقات وبرمجيات يعتمد عليها عملك",
-    description: "ديفيو تصمّم وتبني وتطلق المواقع وتطبيقات الجوال وأنظمة الأعمال للشركات في الإمارات، بالعربية والإنجليزية.",
+    description: "ديفيو تصمّم وتبني وتطلق المواقع وتطبيقات الجوال وأنظمة الأعمال من دبي للشركات في دول الخليج ومصر وسوريا.",
     langLabel: "EN",
     langAria: "عرض الصفحة بالإنجليزية",
     themeLabel: "المظهر الفاتح",
@@ -231,20 +224,15 @@ const ui = {
     capLaunch: "ينطلق، ونبقى معك لنطوّره.",
     menuOpen: "فتح القائمة",
     menuClose: "إغلاق القائمة",
-    capDashboard: "يرى المالك المستحق والمتأخر والمحصَّل في شاشة واحدة.",
-    capInvoices: "الفواتير المتأخرة: من عليه ماذا، ومنذ متى.",
-    capReminders: "كل تذكير، لمن أُرسل ومتى.",
-    capAging: "تقرير أعمار الديون يبيّن عمر كل دين، عميلاً بعميل.",
-    capImport: "جدول فواتير كامل يدخل من إكسل دفعة واحدة.",
     errName: "من فضلك اكتب اسمك.",
     errEmailEmpty: "أضف بريدك الإلكتروني لنتمكن من الرد.",
     errEmail: "يبدو أن عنوان البريد غير مكتمل.",
     errService: "اختر الأقرب لما تحتاجه، أو «لست متأكداً بعد».",
     errMessage: "جملة أو جملتان عن فكرتك تساعدنا على الرد كما يجب.",
     errForm: "من فضلك صحّح الحقول المظلّلة.",
-    busy: "جارٍ فتح البريد…",
-    sent: "من المفترض أن تطبيق البريد فُتح الآن وفكرتك جاهزة للإرسال. إن لم يُفتح شيء، راسلنا على",
-    subject: "فكرة مشروع جديد:",
+    busy: "جارٍ الإرسال…",
+    sent: "شكراً لك، وصلتنا فكرتك. سنرد عليك خلال 24 ساعة.",
+    failed: "تعذّر الإرسال الآن. راسلنا مباشرة على",
   },
 };
 
@@ -257,6 +245,8 @@ const textNodes = [...document.querySelectorAll("[data-i18n]")].map((el) => ({ e
 const labelNodes = [...document.querySelectorAll("[data-i18n-label]")].map((el) => ({ el, key: el.dataset.i18nLabel, en: el.getAttribute("aria-label") }));
 const altNodes = [...document.querySelectorAll("[data-i18n-alt]")].map((el) => ({ el, key: el.dataset.i18nAlt, en: el.alt }));
 const pick = (node) => (lang === "ar" && ar[node.key]) || node.en;
+// product screenshots: "name-en.webp" in the HTML, the Arabic one is "name.webp"
+const shotNodes = [...document.querySelectorAll('img[src$="-en.webp"]')].map((el) => ({ el, en: el.getAttribute("src") }));
 
 const langToggles = [...document.querySelectorAll("[data-lang-toggle]")];
 const langLabels = [...document.querySelectorAll("[data-lang-label]")];
@@ -266,6 +256,7 @@ function applyLang() {
   root.lang = lang;
   root.dir = isRtl() ? "rtl" : "ltr";
   textNodes.forEach((n) => { n.el.innerHTML = pick(n); });
+  shotNodes.forEach((n) => { n.el.src = lang === "ar" ? n.en.replace("-en.webp", ".webp") : n.en; });
   labelNodes.forEach((n) => n.el.setAttribute("aria-label", pick(n)));
   altNodes.forEach((n) => { n.el.alt = pick(n); });
   document.title = t("title");
@@ -379,7 +370,7 @@ function playHero() {
 }
 
 /* ---------- Stage viewer ----------
-   A frame with steps under it that plays through on its own: the hero drawing and the Tahselly screens.
+   A frame with steps under it that plays through on its own: the hero drawing.
    stages: { key: { time, caption } }, caption being a key in ui. */
 function stageViewer(el, stages, onChange) {
   const steps = [...el.querySelectorAll(".demo-step")];
@@ -469,32 +460,6 @@ hero.addEventListener("pointerleave", () => {
   heroArt.style.setProperty("--mx", 0);
   heroArt.style.setProperty("--my", 0);
 });
-
-const caseViewer = document.getElementById("caseViewer");
-const shots = [...caseViewer.querySelectorAll(".shot")];
-stageViewer(
-  caseViewer,
-  {
-    dashboard: { time: "5s", caption: "capDashboard" },
-    invoices: { time: "4.5s", caption: "capInvoices" },
-    reminders: { time: "4.5s", caption: "capReminders" },
-    aging: { time: "4.5s", caption: "capAging" },
-    import: { time: "4.5s", caption: "capImport" },
-  },
-  (key) => {
-    shots.forEach((img) => {
-      const on = img.dataset.key === key;
-      if (on) img.loading = "eager";
-      img.classList.toggle("is-on", on);
-    });
-    // on phones the step names scroll sideways: keep the current one in view
-    const row = caseViewer.querySelector(".demo-steps");
-    const btn = row.querySelector('[aria-selected="true"]');
-    if (row.scrollWidth > row.clientWidth) {
-      row.scrollTo({ left: btn.offsetLeft - row.offsetLeft - 16, behavior: reduceMotion.matches ? "auto" : "smooth" });
-    }
-  }
-);
 
 /* ---------- Launch film ---------- */
 const filmDialog = document.getElementById("filmDialog");
@@ -600,9 +565,6 @@ function scrollScenes(y) {
   const read = still ? 1 : clamp01((vh * 0.82 - box.top) / (vh * 0.42 + box.height));
   const lit = Math.round(read * statementWords.length);
   statementWords.forEach((w, i) => w.classList.toggle("on", i < lit));
-  // the project frame tips up into place
-  const top = caseViewer.getBoundingClientRect().top;
-  caseViewer.style.setProperty("--s", still ? 1 : clamp01((vh - top) / (vh * 0.6)).toFixed(3));
 }
 
 let scrollQueued = false;
@@ -729,13 +691,29 @@ function shake(field) {
   field.classList.add("shake");
 }
 
-function sendMessage(data) {
-  const subject = `${t("subject")} ${data.service}`;
-  const body = `${data.message}\n\n${data.name}\n${data.email}`;
-  window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+// FormSubmit relays the form to contactEmail (static site, no backend). The very first
+// submission sends an activation email to that inbox; nothing arrives until it is confirmed.
+async function sendMessage(data) {
+  const res = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      _subject: `New project idea: ${data.service}`,
+      _replyto: data.email,
+      _template: "table",
+      _honey: form.elements._honey.value,
+      Name: data.name,
+      Email: data.email,
+      Service: data.service,
+      Idea: data.message,
+      Language: lang,
+    }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || String(body.success) !== "true") throw new Error(body.message || res.status);
 }
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (submitBtn.disabled) return;
 
@@ -753,13 +731,18 @@ form.addEventListener("submit", (e) => {
   note.textContent = "";
   note.className = "form-note";
   setBusy(true);
-  sendMessage(data);
-
-  setTimeout(() => {
-    setBusy(false);
+  try {
+    await sendMessage(data);
+    form.reset();
     note.className = "form-note is-success";
-    note.innerHTML = `<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${t("sent")} <span dir="ltr">${contactEmail}</span>.</span>`;
-  }, 700);
+    note.innerHTML = `<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${t("sent")}</span>`;
+  } catch (_) {
+    // keep what they typed, and give them a direct way to reach us
+    note.className = "form-note is-error";
+    note.innerHTML = `<span>${t("failed")} <a href="mailto:${contactEmail}" dir="ltr">${contactEmail}</a></span>`;
+  } finally {
+    setBusy(false);
+  }
 });
 
 // messages already on screen follow the language
