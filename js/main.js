@@ -706,6 +706,7 @@ async function sendMessage(data) {
   const res = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
+    signal: AbortSignal.timeout(45000), // FormSubmit can take ~20 s; never leave the button spinning
     body: JSON.stringify({
       _subject: `Devio · New request: ${data.service}`,
       _replyto: data.email,
