@@ -658,7 +658,8 @@ html[lang="ar"] .presence dt { font-family: inherit; font-size: .9375rem; }
   transition: opacity .2s ease;
 }
 .contact-form[aria-busy="true"] { opacity: .65; }
-.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+/* name and contact stack: the contact field needs room for a country code and a full number */
+.field-row { display: grid; gap: 20px; }
 .field { display: grid; gap: 6px; align-content: start; }
 .field label, .field legend { font-size: .9375rem; font-weight: 500; }
 .field legend { margin-bottom: 8px; }
@@ -669,6 +670,21 @@ html[lang="ar"] .presence dt { font-family: inherit; font-size: .9375rem; }
   transition: border-color .18s ease, box-shadow .18s ease;
 }
 .field textarea { resize: vertical; min-height: 128px; line-height: 1.5; }
+/* Windows has no flag emoji: this font draws only the flag letters and loads only when one is shown */
+@font-face {
+  font-family: "Twemoji Country Flags";
+  unicode-range: U+1F1E6-1F1FF;
+  src: url("https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1/dist/TwemojiCountryFlags.woff2") format("woff2");
+  font-display: swap;
+}
+.contact-input { display: flex; gap: 8px; }
+.contact-input input { flex: 1; min-width: 0; }
+.contact-input select {
+  flex: none; max-width: 52%; min-height: 48px; padding: 0 10px; font-family: "Twemoji Country Flags", var(--font);
+  border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--bg); font-size: 1rem;
+}
+.contact-input select:focus-visible { outline: none; border-color: var(--accent-ink); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field.has-error .contact-input select { border-color: var(--danger); }
 .field input:not([type="radio"]):hover, .field textarea:hover { border-color: var(--muted); }
 .field input:not([type="radio"]):focus-visible, .field textarea:focus-visible {
   outline: none; border-color: var(--accent-ink); box-shadow: 0 0 0 3px var(--accent-soft);
@@ -903,7 +919,6 @@ html[lang="ar"] .hero-words .w { padding-block: .4em; margin-block: -.4em; }
   .step-num { margin-bottom: 16px; }
   .reasons { grid-template-columns: 1fr; }
   .reason { gap: 20px; }
-  .field-row { grid-template-columns: 1fr; }
   .hero-actions .btn { flex: 1 1 100%; }
   .form-foot .btn { width: 100%; }
   .demo-caption { min-height: 3.4em; }

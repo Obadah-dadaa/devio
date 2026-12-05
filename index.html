@@ -543,7 +543,10 @@
             </div>
             <div class="field">
               <label for="email" data-i18n="fEmail">Email or mobile</label>
-              <input type="text" id="email" name="email" autocomplete="email" dir="ltr" required aria-describedby="email-error" />
+              <div class="contact-input" dir="ltr">
+                <select id="country" name="country" aria-label="Country code" data-i18n-label="fCountry" hidden></select>
+                <input type="text" id="email" name="email" autocomplete="email" dir="ltr" required aria-describedby="email-error" />
+              </div>
               <p class="field-error" id="email-error"></p>
             </div>
           </div>

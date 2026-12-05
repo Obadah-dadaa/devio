@@ -159,6 +159,7 @@ const ar = {
   contactWa: "واتساب",
   fName: "اسمك",
   fEmail: "البريد الإلكتروني أو رقم الجوال",
+  fCountry: "رمز الدولة",
   fNeed: "ماذا تحتاج؟",
   c0: "استشارة مجانية",
   c1: "موقع",
@@ -206,6 +207,10 @@ const ui = {
     errName: "Please tell us your name.",
     errEmailEmpty: "Please add your email or mobile number so we can reply.",
     errEmail: "Please enter a valid email address or mobile number.",
+    errPhone: "Enter a valid {country} mobile number, like {example}.",
+    phOr: "or",
+    otherCountry: "Other",
+    errIntl: "Start with the country code, like +44 7400 123456.",
     errService: 'Pick the closest option, or choose "Not sure yet".',
     errMessage: "A sentence or two helps us reply properly.",
     errForm: "Please fix the highlighted fields.",
@@ -228,6 +233,10 @@ const ui = {
     errName: "من فضلك اكتب اسمك.",
     errEmailEmpty: "أضف بريدك الإلكتروني أو رقم جوالك لنتمكن من الرد.",
     errEmail: "أدخل بريدًا إلكترونيًا أو رقم جوال صحيحًا.",
+    errPhone: "أدخل رقم جوال صحيحًا في {country}، مثل {example}.",
+    phOr: "أو",
+    otherCountry: "دولة أخرى",
+    errIntl: "ابدأ برمز الدولة، مثل \u200E+44 7400 123456.",
     errService: "اختر الأقرب لما تحتاجه، أو «لست متأكداً بعد».",
     errMessage: "جملة أو جملتان تساعدنا على الرد كما يجب.",
     errForm: "من فضلك صحّح الحقول المظلّلة.",
@@ -652,12 +661,73 @@ document.querySelectorAll('a[href="#contact"]').forEach((a) => {
 });
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-// a mobile number: optional +, then digits with spaces, dashes or brackets, 7 to 15 digits in all
-const isPhone = (v) => /^\+?[\d\s()-]+$/.test(v) && /^\d{7,15}$/.test(v.replace(/\D/g, ""));
+// the markets we serve: dial code, mobile number without the leading 0, and an example in that shape
+const countries = [
+  { id: "AE", en: "UAE", ar: "الإمارات", code: "971", mobile: /^5\d{8}$/, example: "50 123 4567" },
+  { id: "SA", en: "Saudi Arabia", ar: "السعودية", code: "966", mobile: /^5\d{8}$/, example: "50 123 4567" },
+  { id: "QA", en: "Qatar", ar: "قطر", code: "974", mobile: /^[3567]\d{7}$/, example: "3312 3456" },
+  { id: "KW", en: "Kuwait", ar: "الكويت", code: "965", mobile: /^[4569]\d{7}$/, example: "5012 3456" },
+  { id: "BH", en: "Bahrain", ar: "البحرين", code: "973", mobile: /^[36]\d{7}$/, example: "3600 1234" },
+  { id: "OM", en: "Oman", ar: "عُمان", code: "968", mobile: /^[79]\d{7}$/, example: "9212 3456" },
+  { id: "EG", en: "Egypt", ar: "مصر", code: "20", mobile: /^1[0125]\d{8}$/, example: "100 123 4567" },
+  { id: "SY", en: "Syria", ar: "سوريا", code: "963", mobile: /^9\d{8}$/, example: "944 123 456" },
+  // anywhere else: the visitor types the full international number
+  { id: "XX", code: "", mobile: /^\d{8,15}$/, example: "+44 7400 123456" },
+];
+const contactInput = form.elements.email;
+const countrySelect = form.elements.country;
+const countryOf = () => countries.find((c) => c.id === countrySelect.value) || countries[0];
+const looksLikePhone = (v) => /^[+\d(]/.test(v) && !v.includes("@");
+
+// "+971 50 123 4567", "00971501234567" or "050 123 4567" -> { country, number: "+971 501234567" } or null
+function parsePhone(v) {
+  if (!/^\+?[\d\s()-]+$/.test(v)) return null;
+  let digits = v.replace(/\D/g, "");
+  const international = /^(\+|00)/.test(v);
+  if (international) {
+    if (v.startsWith("00")) digits = digits.slice(2);
+    const known = countries.find((c) => c.code && digits.startsWith(c.code));
+    if (known) { countrySelect.value = known.id; digits = digits.slice(known.code.length); }
+    else countrySelect.value = "XX";
+  }
+  const country = countryOf();
+  if (country.code) digits = digits.replace(/^0/, ""); // local trunk 0
+  else if (!international) return null; // "Other" needs the country code typed in
+  return country.mobile.test(digits) ? `+${country.code}${country.code ? " " : ""}${digits}` : null;
+}
+
+function syncContact() {
+  countrySelect.hidden = !looksLikePhone(contactInput.value.trim());
+  contactInput.placeholder = `name@company.com ${t("phOr")} ${countryOf().example}`;
+}
+// "AE" -> the two regional-indicator letters that draw the UAE flag; "XX" (other) -> a globe
+const flagOf = (id) => (id === "XX" ? "\u{1F310}" : String.fromCodePoint(...[...id].map((ch) => 0x1f1a5 + ch.charCodeAt(0))));
+function fillCountries() {
+  const picked = countrySelect.value || "AE";
+  countrySelect.innerHTML = countries
+    .map((c) => `<option value="${c.id}">${flagOf(c.id)} ${c.code ? `${c[lang]} \u200E+${c.code}` : t("otherCountry")}</option>`)
+    .join("");
+  countrySelect.value = picked;
+  syncContact();
+}
+fillCountries();
+langListeners.push(fillCountries);
+contactInput.addEventListener("input", syncContact);
+countrySelect.addEventListener("change", () => { syncContact(); if (contactInput.value.trim()) validate("email"); });
+
+function contactError(v) {
+  if (!v) return t("errEmailEmpty");
+  if (!looksLikePhone(v)) return emailPattern.test(v) ? "" : t("errEmail");
+  if (parsePhone(v)) return "";
+  const c = countryOf();
+  return c.code
+    ? t("errPhone").replace("{country}", c[lang]).replace("{example}", `\u2066${c.example.replace(/ /g, "\u00a0")}\u2069`) // keep the number left-to-right inside Arabic
+    : t("errIntl");
+}
 
 const rules = {
   name: (v) => (v ? "" : t("errName")),
-  email: (v) => (!v ? t("errEmailEmpty") : emailPattern.test(v) || isPhone(v) ? "" : t("errEmail")),
+  email: contactError,
   service: (v) => (v ? "" : t("errService")),
   message: (v) => (v.length >= 10 ? "" : t("errMessage")),
 };
@@ -692,8 +762,8 @@ function setBusy(busy) {
   submitBtn.innerHTML = busy
     ? `<span class="spinner" aria-hidden="true"></span><span class="btn-label">${t("busy")}</span>`
     : `<span class="btn-label">${label}</span>`;
-  form.querySelectorAll("input, textarea").forEach((el) => {
-    if (el.type === "radio") el.disabled = busy;
+  form.querySelectorAll("input, textarea, select").forEach((el) => {
+    if (el.type === "radio" || el.tagName === "SELECT") el.disabled = busy;
     else el.readOnly = busy;
   });
 }
@@ -709,7 +779,7 @@ function shake(field) {
 const formEndpoint = "https://formspree.io/f/mbgyjjvz";
 
 async function sendMessage(data) {
-  const isEmail = emailPattern.test(data.email);
+  const phone = looksLikePhone(data.email) ? parsePhone(data.email) : null;
   const res = await fetch(formEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -719,7 +789,7 @@ async function sendMessage(data) {
       _gotcha: form.elements._gotcha.value,
       name: data.name,
       // "email" is Formspree's reply-to field, so only send it when it is one
-      ...(isEmail ? { email: data.email } : { phone: data.email }),
+      ...(phone ? { phone } : { email: data.email }),
       service: data.service,
       message: data.message,
       language: lang,
@@ -750,6 +820,7 @@ form.addEventListener("submit", async (e) => {
   try {
     await sendMessage(data);
     form.reset();
+    syncContact();
     note.className = "form-note is-success";
     note.innerHTML = `<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${t("sent")}</span>`;
   } catch (_) {
