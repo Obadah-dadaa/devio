@@ -707,7 +707,7 @@ async function sendMessage(data) {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
-      _subject: `New request: ${data.service}`,
+      _subject: `Devio · New request: ${data.service}`,
       _replyto: data.email,
       _template: "table",
       _honey: form.elements._honey.value,
