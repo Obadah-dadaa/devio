@@ -20,7 +20,7 @@ const ar = {
   navProcess: "كيف نعمل",
   navWork: "أعمالنا",
   navWhy: "لماذا ديفيو",
-  cta: "ابدأ مشروعك",
+  cta: "احجز استشارة مجانية",
 
   heroKicker: "استوديو برمجيات · دبي",
   heroTitle: "برمجيات <em>يعتمد عليها</em> عملك.",
@@ -148,8 +148,8 @@ const ar = {
   why4P: "نراقب منتجك ونصونه ونطوّره مع نمو عملك، ليبقى أداؤه قوياً بعد يوم الإطلاق بوقت طويل.",
 
   contactKicker: "تواصل معنا",
-  contactTitle: "أخبرنا بفكرتك، ونريك ما يمكن تحقيقه.",
-  contactLead: "اكتب لنا بضعة أسطر عمّا تريد بناءه. نردّ خلال 24 ساعة بأسئلة وخطة أولية، مجاناً.",
+  contactTitle: "لنتحدث عن مشروعك.",
+  contactLead: "احجز استشارة مجانية أو أخبرنا بما تريد بناءه. نردّ خلال 24 ساعة لنحدد موعداً أو نشاركك خطة أولية، مجاناً.",
   presHqT: "المقرّ الرئيسي",
   presHq: "دبي، الإمارات العربية المتحدة",
   presMarketsT: "عملاؤنا في المنطقة",
@@ -160,14 +160,15 @@ const ar = {
   fName: "اسمك",
   fEmail: "البريد الإلكتروني",
   fNeed: "ماذا تحتاج؟",
+  c0: "استشارة مجانية",
   c1: "موقع",
   c2: "تطبيق جوال",
   c3: "نظام أعمال",
   c4: "تصميم أو هوية",
   c5: "لست متأكداً بعد",
-  fMsg: "عن فكرتك",
-  fHint: "ماذا يجب أن يفعل، ولمن هو، وهل لديك موعد تستهدفه؟",
-  fSend: "أرسل فكرتي",
+  fMsg: "كيف يمكننا مساعدتك؟",
+  fHint: "أخبرنا عن عملك وما يدور في ذهنك، أو الوقت المناسب لك للمكالمة.",
+  fSend: "أرسل طلبك",
 
   footKicker: "الخطوة التالية",
   footTitle: "عندك فكرة؟ لنضعها على الشاشة.",
@@ -206,10 +207,10 @@ const ui = {
     errEmailEmpty: "Please add your email so we can reply.",
     errEmail: "That email address doesn't look complete.",
     errService: 'Pick the closest option, or choose "Not sure yet".',
-    errMessage: "A sentence or two about your idea helps us reply properly.",
+    errMessage: "A sentence or two helps us reply properly.",
     errForm: "Please fix the highlighted fields.",
     busy: "Sending…",
-    sent: "Thank you, your idea is on its way. We will reply within 24 hours.",
+    sent: "Thank you, your request is on its way. We will reply within 24 hours.",
     failed: "We couldn't send it just now. Please email us at",
   },
   ar: {
@@ -228,10 +229,10 @@ const ui = {
     errEmailEmpty: "أضف بريدك الإلكتروني لنتمكن من الرد.",
     errEmail: "يبدو أن عنوان البريد غير مكتمل.",
     errService: "اختر الأقرب لما تحتاجه، أو «لست متأكداً بعد».",
-    errMessage: "جملة أو جملتان عن فكرتك تساعدنا على الرد كما يجب.",
+    errMessage: "جملة أو جملتان تساعدنا على الرد كما يجب.",
     errForm: "من فضلك صحّح الحقول المظلّلة.",
     busy: "جارٍ الإرسال…",
-    sent: "شكراً لك، وصلتنا فكرتك. سنرد عليك خلال 24 ساعة.",
+    sent: "شكراً لك، وصلنا طلبك. سنرد عليك خلال 24 ساعة.",
     failed: "تعذّر الإرسال الآن. راسلنا مباشرة على",
   },
 };
@@ -626,7 +627,7 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("click", (e) => {
   if (!header.contains(e.target)) setMenu(false);
 });
-window.matchMedia("(min-width: 861px)").addEventListener("change", (e) => {
+window.matchMedia("(min-width: 961px)").addEventListener("change", (e) => {
   if (e.matches) setMenu(false);
   placeNavIndicator();
 });
@@ -641,6 +642,14 @@ const note = document.getElementById("formNote");
 const submitBtn = document.getElementById("submitBtn");
 const serviceField = form.querySelector("fieldset.field");
 serviceField.setAttribute("aria-describedby", "service-error");
+
+// "Book a free consultation" buttons pre-pick that option, unless the visitor already chose one
+document.querySelectorAll('a[href="#contact"]').forEach((a) => {
+  if (!a.matches('[data-i18n="cta"]') && !a.querySelector('[data-i18n="cta"]')) return;
+  a.addEventListener("click", () => {
+    if (!form.querySelector('input[name="service"]:checked')) form.querySelector('input[value="Free consultation"]').checked = true;
+  });
+});
 
 const rules = {
   name: (v) => (v ? "" : t("errName")),
@@ -698,14 +707,14 @@ async function sendMessage(data) {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
-      _subject: `New project idea: ${data.service}`,
+      _subject: `New request: ${data.service}`,
       _replyto: data.email,
       _template: "table",
       _honey: form.elements._honey.value,
       Name: data.name,
       Email: data.email,
       Service: data.service,
-      Idea: data.message,
+      Message: data.message,
       Language: lang,
     }),
   });
