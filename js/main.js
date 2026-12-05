@@ -158,7 +158,7 @@ const ar = {
   mkSyria: "سوريا",
   contactWa: "واتساب",
   fName: "اسمك",
-  fEmail: "البريد الإلكتروني",
+  fEmail: "البريد الإلكتروني أو رقم الجوال",
   fNeed: "ماذا تحتاج؟",
   c0: "استشارة مجانية",
   c1: "موقع",
@@ -204,8 +204,8 @@ const ui = {
     menuOpen: "Open menu",
     menuClose: "Close menu",
     errName: "Please tell us your name.",
-    errEmailEmpty: "Please add your email so we can reply.",
-    errEmail: "That email address doesn't look complete.",
+    errEmailEmpty: "Please add your email or mobile number so we can reply.",
+    errEmail: "Please enter a valid email address or mobile number.",
     errService: 'Pick the closest option, or choose "Not sure yet".',
     errMessage: "A sentence or two helps us reply properly.",
     errForm: "Please fix the highlighted fields.",
@@ -226,8 +226,8 @@ const ui = {
     menuOpen: "فتح القائمة",
     menuClose: "إغلاق القائمة",
     errName: "من فضلك اكتب اسمك.",
-    errEmailEmpty: "أضف بريدك الإلكتروني لنتمكن من الرد.",
-    errEmail: "يبدو أن عنوان البريد غير مكتمل.",
+    errEmailEmpty: "أضف بريدك الإلكتروني أو رقم جوالك لنتمكن من الرد.",
+    errEmail: "أدخل بريدًا إلكترونيًا أو رقم جوال صحيحًا.",
     errService: "اختر الأقرب لما تحتاجه، أو «لست متأكداً بعد».",
     errMessage: "جملة أو جملتان تساعدنا على الرد كما يجب.",
     errForm: "من فضلك صحّح الحقول المظلّلة.",
@@ -651,9 +651,13 @@ document.querySelectorAll('a[href="#contact"]').forEach((a) => {
   });
 });
 
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// a mobile number: optional +, then digits with spaces, dashes or brackets, 7 to 15 digits in all
+const isPhone = (v) => /^\+?[\d\s()-]+$/.test(v) && /^\d{7,15}$/.test(v.replace(/\D/g, ""));
+
 const rules = {
   name: (v) => (v ? "" : t("errName")),
-  email: (v) => (!v ? t("errEmailEmpty") : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : t("errEmail")),
+  email: (v) => (!v ? t("errEmailEmpty") : emailPattern.test(v) || isPhone(v) ? "" : t("errEmail")),
   service: (v) => (v ? "" : t("errService")),
   message: (v) => (v.length >= 10 ? "" : t("errMessage")),
 };
@@ -700,27 +704,29 @@ function shake(field) {
   field.classList.add("shake");
 }
 
-// FormSubmit relays the form to contactEmail (static site, no backend). The very first
-// submission sends an activation email to that inbox; nothing arrives until it is confirmed.
+// Formspree form "Devio website" (static site, no backend); it emails each request to the
+// owner's inbox and keeps a copy in the Formspree dashboard.
+const formEndpoint = "https://formspree.io/f/mbgyjjvz";
+
 async function sendMessage(data) {
-  const res = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+  const isEmail = emailPattern.test(data.email);
+  const res = await fetch(formEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
-    signal: AbortSignal.timeout(45000), // FormSubmit can take ~20 s; never leave the button spinning
+    signal: AbortSignal.timeout(45000), // never leave the button spinning
     body: JSON.stringify({
       _subject: `Devio · New request: ${data.service}`,
-      _replyto: data.email,
-      _template: "table",
-      _honey: form.elements._honey.value,
-      Name: data.name,
-      Email: data.email,
-      Service: data.service,
-      Message: data.message,
-      Language: lang,
+      _gotcha: form.elements._gotcha.value,
+      name: data.name,
+      // "email" is Formspree's reply-to field, so only send it when it is one
+      ...(isEmail ? { email: data.email } : { phone: data.email }),
+      service: data.service,
+      message: data.message,
+      language: lang,
     }),
   });
   const body = await res.json().catch(() => ({}));
-  if (!res.ok || String(body.success) !== "true") throw new Error(body.message || res.status);
+  if (!res.ok || body.ok !== true) throw new Error((body.errors && body.errors[0] && body.errors[0].message) || res.status);
 }
 
 form.addEventListener("submit", async (e) => {

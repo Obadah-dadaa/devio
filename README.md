@@ -59,10 +59,10 @@ still visible (in English).
 
 ## Contact form
 
-There is no backend. After validation the form posts to FormSubmit
-(`https://formsubmit.co/ajax/obadahdaadaa@gmail.com`), which emails each request to that inbox with
-the visitor's address as reply-to. The first submission triggers an activation email from FormSubmit:
-click its link once, and every request after that arrives. A hidden `_honey` field filters bots.
+There is no backend. After validation the form posts JSON to the Formspree form "Devio website"
+(`https://formspree.io/f/mbgyjjvz`), which emails each request to obadahdaadaa@gmail.com. The contact
+field takes an email or a mobile number: an email goes as `email` (Formspree's reply-to), a number as
+`phone`. A hidden `_gotcha` field filters bots. Free plan: about 50 submissions a month.
 
 ## Run locally
 
