@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Devio colour concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Readex+Pro:wght@300;400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060a18; --bg-2: #0b1126; --surface: #0f1733; --line: #1c2750; --line-2: #2a3870;
+    --text: #f3f6ff; --muted: #96a3c8; --accent: #2f6bff; --accent-2: #6f9bff; --on-accent: #ffffff;
+    --light: #f4f6fb; --tint: rgba(47, 107, 255, .16);
+  }
+  [data-p="emerald"] {
+    --bg: #080b0a; --bg-2: #0d1210; --surface: #121916; --line: #1f2b26; --line-2: #2d3f37;
+    --text: #f2f6f3; --muted: #98a89f; --accent: #10b981; --accent-2: #4fd6a8; --on-accent: #03130c;
+    --light: #f3f6f2; --tint: rgba(16, 185, 129, .13);
+  }
+  [data-p="steel"] {
+    --bg: #090d18; --bg-2: #0d1322; --surface: #121a2d; --line: #1d2740; --line-2: #2c3a5c;
+    --text: #f1f4fa; --muted: #97a3bb; --accent: #4a6fb3; --accent-2: #8fa9d8; --on-accent: #ffffff;
+    --light: #f3f5f9; --tint: rgba(74, 111, 179, .15);
+  }
+  [data-p="dusty"] {
+    --bg: #0a0e17; --bg-2: #0e1420; --surface: #141b2a; --line: #202a3d; --line-2: #313e58;
+    --text: #f1f3f8; --muted: #9aa4b6; --accent: #7c95bd; --accent-2: #a9bbd8; --on-accent: #0a0e17;
+    --light: #f3f4f7; --tint: rgba(124, 149, 189, .12);
+  }
+  [data-p="royal"] {
+    --bg: #070b18; --bg-2: #0b1124; --surface: #101830; --line: #1c2748; --line-2: #2b3968;
+    --text: #f2f5fd; --muted: #96a2c2; --accent: #2a5cd6; --accent-2: #7b9eee; --on-accent: #ffffff;
+    --light: #f3f5fa; --tint: rgba(42, 92, 214, .16);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1600px; height: 1000px; overflow: hidden; background: var(--bg); color: var(--text);
+    font-family: "Readex Pro", sans-serif; position: relative;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 80px 80px; opacity: .35;
+    mask-image: radial-gradient(900px 600px at 72% 38%, #000, transparent 75%);
+  }
+  .light { position: absolute; inset: 0; background: radial-gradient(760px 520px at 74% 40%, var(--tint), transparent 70%); }
+  .wrap { position: relative; padding: 0 88px; }
+  header { height: 92px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+  .wm { height: 34px; display: block; }
+  .s { fill: none; stroke: currentColor; stroke-width: 16; stroke-linejoin: miter; }
+  .dot { fill: var(--accent); }
+  nav { display: flex; gap: 40px; font-size: 15px; color: var(--muted); }
+  nav b { color: var(--text); font-weight: 500; }
+  .hbtns { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+  .pill { border: 1px solid var(--line-2); border-radius: 999px; padding: 9px 16px; color: var(--muted); }
+  .btn { background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 15px 28px; font-weight: 600; font-size: 16px; display: inline-flex; gap: 10px; align-items: center; }
+  .btn.sm { padding: 10px 20px; font-size: 14px; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line-2); }
+  .hero { display: grid; grid-template-columns: 720px 1fr; gap: 56px; padding-top: 76px; align-items: start; }
+  .label { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent-2); display: flex; align-items: center; gap: 12px; }
+  .label i { width: 28px; height: 1px; background: var(--accent); }
+  h1 { font-family: "Sora", sans-serif; font-weight: 600; font-size: 82px; line-height: 1.02; letter-spacing: -.035em; margin-top: 26px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .ar { font-size: 26px; color: var(--muted); margin-top: 22px; direction: rtl; text-align: left; font-weight: 300; }
+  p.sub { font-size: 19px; line-height: 1.6; color: var(--muted); max-width: 520px; margin-top: 22px; font-weight: 300; }
+  .cta { display: flex; gap: 14px; margin-top: 38px; }
+  .stats { display: flex; gap: 0; margin-top: 56px; border-top: 1px solid var(--line); }
+  .stats div { padding: 20px 36px 0 0; margin-right: 36px; border-right: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .stats div:last-child { border: 0; }
+  .stats strong { display: block; font-family: "Sora"; font-size: 20px; color: var(--text); font-weight: 600; margin-bottom: 4px; }
+  .win { border: 1px solid var(--line-2); border-radius: 18px; background: var(--surface); overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.55); margin-top: 6px; }
+  .bar { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 18px; border-bottom: 1px solid var(--line); }
+  .bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); }
+  .bar u { margin-left: 16px; text-decoration: none; font-family: "JetBrains Mono"; font-size: 12px; color: var(--muted); }
+  .win img { display: block; width: 100%; height: 418px; object-fit: cover; object-position: top left; }
+  .cap { display: flex; justify-content: space-between; padding: 16px 20px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+  .cap b { color: var(--text); font-weight: 500; }
+  .cap a { color: var(--accent-2); }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; border-top: 1px solid var(--line); background: var(--bg-2); display: flex; align-items: center; padding: 0 88px; gap: 18px; }
+  .sw { width: 150px; height: 86px; border-radius: 12px; border: 1px solid var(--line-2); padding: 12px 14px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 12px; font-family: "JetBrains Mono"; }
+  .sw b { font-family: "Readex Pro"; font-size: 13px; font-weight: 500; }
+  .chip { margin-left: auto; display: flex; gap: 18px; }
+  .lg { width: 230px; height: 86px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line-2); }
+  .lg .wm { height: 30px; }
+  .tag { position: absolute; top: 28px; left: 50%; transform: translateX(-50%); font-family: "JetBrains Mono"; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<script>document.body.dataset.p = new URLSearchParams(location.search).get("p") || "navy";</script>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="wm" viewBox="2 4 280 92">
+    <circle class="s" cx="34" cy="64" r="24"/><path class="s" d="M58 4V96"/>
+    <path class="s" d="M76 64H124A24 24 0 1 0 117 81"/>
+    <path class="s" d="M140 36L164 86L188 36"/>
+    <path class="s" d="M210 40V96"/><rect class="dot" x="202" y="8" width="16" height="16"/>
+    <circle class="s" cx="250" cy="64" r="24"/>
+  </symbol>
+</svg>
+<div class="grid"></div><div class="light"></div>
+<div class="wrap">
+  <header>
+    <svg class="wm" viewBox="2 4 280 92"><use href="#wm"/></svg>
+    <nav><b>Services</b><span>Work</span><span>Process</span><span>About</span><span>Contact</span></nav>
+    <div class="hbtns"><span class="pill">العربية</span><span class="btn sm">Start a project</span></div>
+  </header>
+  <section class="hero">
+    <div>
+      <div class="label"><i></i>Software studio · Dubai, UAE</div>
+      <h1>Software your business <em>runs on.</em></h1>
+      <div class="ar">برمجيات يعتمد عليها عملك.</div>
+      <p class="sub">Websites, mobile apps and business systems, designed and built by one team, from the first idea to launch day.</p>
+      <div class="cta"><span class="btn">Start a project →</span><span class="btn ghost">See our work</span></div>
+      <div class="stats">
+        <div><strong>Web</strong>Sites and web apps</div>
+        <div><strong>Mobile</strong>iOS and Android</div>
+        <div><strong>Design</strong>Brand and product</div>
+      </div>
+    </div>
+    <div class="win">
+      <div class="bar"><span></span><span></span><span></span><u>tahselly.app / dashboard</u></div>
+      <img src="../../assets/work/tahselly/owner-dashboard.webp" alt="">
+      <div class="cap"><span><b>Tahselly</b> · Collections platform</span><a>View case study →</a></div>
+    </div>
+  </section>
+</div>
+<div class="foot">
+  <div class="sw" style="background:var(--bg)"><b>Background</b><span class="hx" data-v="--bg"></span></div>
+  <div class="sw" style="background:var(--surface)"><b>Surface</b><span class="hx" data-v="--surface"></span></div>
+  <div class="sw" style="background:var(--accent);color:var(--on-accent);border-color:transparent"><b>Accent</b><span class="hx" data-v="--accent"></span></div>
+  <div class="sw" style="background:var(--accent-2);color:#06101f;border-color:transparent"><b>Accent light</b><span class="hx" data-v="--accent-2"></span></div>
+  <div class="sw" style="background:var(--light);color:#0a0f1c;border-color:transparent"><b>Light</b><span class="hx" data-v="--light"></span></div>
+  <div class="chip">
+    <div class="lg" style="background:var(--light);color:#0a0f1c"><svg class="wm" viewBox="2 4 280 92"><use href="#wm"/></svg></div>
+    <div class="lg" style="background:var(--accent);color:var(--on-accent)"><svg class="wm" viewBox="2 4 280 92" style="--accent:currentColor"><use href="#wm"/></svg></div>
+  </div>
+</div>
+<script>
+  const cs = getComputedStyle(document.body);
+  document.querySelectorAll(".hx").forEach(e => e.textContent = cs.getPropertyValue(e.dataset.v).trim().toUpperCase());
+</script>
+</body>
+</html>
