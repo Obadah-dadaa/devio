@@ -2,7 +2,7 @@
    Devio — main script
    ========================================================= */
 
-const contactEmail = "obadahdaadaa@gmail.com";
+const contactEmail = "info@deviosolutions.tech";
 const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const staggerStep = 70;

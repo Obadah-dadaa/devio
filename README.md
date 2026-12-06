@@ -60,7 +60,7 @@ still visible (in English).
 ## Contact form
 
 There is no backend. After validation the form posts JSON to the Formspree form "Devio website"
-(`https://formspree.io/f/mbgyjjvz`), which emails each request to obadahdaadaa@gmail.com. The contact
+(`https://formspree.io/f/mbgyjjvz`), which emails each request to info@deviosolutions.tech. The contact
 field takes an email or a mobile number: an email goes as `email` (Formspree's reply-to), a number as
 `phone`. A hidden `_gotcha` field filters bots. Free plan: about 50 submissions a month.
 
