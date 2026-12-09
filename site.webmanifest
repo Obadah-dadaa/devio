@@ -1,5 +1,5 @@
 {
-  "name": "Devio",
+  "name": "Devio Solutions",
   "short_name": "Devio",
   "description": "Websites, apps and software your business runs on.",
   "start_url": "./",
@@ -8,8 +8,6 @@
   "theme_color": "#070b18",
   "icons": [
     { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "assets/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

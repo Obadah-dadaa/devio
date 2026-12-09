@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="api-base" content="https://admin.deviosolutions.tech/api" />
   <title>Devio · Websites, apps and software your business runs on</title>
   <meta name="description" content="Devio designs, builds and launches websites, mobile apps and business software from Dubai for companies across the Gulf, Egypt and Syria." />
   <meta property="og:title" content="Devio · Websites, apps and software your business runs on" />
   <meta property="og:description" content="Web development, mobile apps, business software and design from Dubai for companies across the Gulf, Egypt and Syria." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://obadah-dadaa.github.io/devio/" />
-  <meta property="og:image" content="https://obadah-dadaa.github.io/devio/brand/social/og-image.png" />
-  <meta property="og:site_name" content="Devio" />
-  <link rel="canonical" href="https://obadah-dadaa.github.io/devio/" />
+  <meta property="og:url" content="https://deviosolutions.tech/" />
+  <meta property="og:image" content="https://deviosolutions.tech/brand/social/og-image.png" />
+  <meta property="og:site_name" content="Devio Solutions" />
+  <link rel="canonical" href="https://deviosolutions.tech/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#070b18" />
   <meta name="color-scheme" content="dark light" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"Devio",
-   "url":"https://obadah-dadaa.github.io/devio/","logo":"https://obadah-dadaa.github.io/devio/assets/icons/apple-touch-icon.png",
+   "url":"https://deviosolutions.tech/","logo":"https://deviosolutions.tech/assets/icons/apple-touch-icon.png",
    "description":"Dubai software studio building websites, mobile apps and business software for companies across the Gulf, Egypt and Syria.",
    "email":"info@deviosolutions.tech","telephone":"+971568640530",
    "address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},
@@ -33,24 +34,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Readex+Pro:wght@300;400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/booking.css" />
 
-  <script>
-    /* Set language and direction before paint so the page never flashes the wrong ones. */
-    document.documentElement.classList.add("js");
-    (function () {
-      var root = document.documentElement, lang = "";
-      try {
-        lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("devio-lang") || "";
-      } catch (_) {}
-      if (lang !== "ar" && lang !== "en") lang = /^ar\b/i.test(navigator.language || "") ? "ar" : "en";
-      root.lang = lang;
-      root.dir = lang === "ar" ? "rtl" : "ltr";
-      /* Dark is the brand default; a visitor who picked light keeps it. */
-      var theme = "";
-      try { theme = localStorage.getItem("devio-theme") || ""; } catch (_) {}
-      root.dataset.theme = theme === "light" ? "light" : "dark";
-    })();
-  </script>
+  <script src="js/boot.js"></script>
 </head>
 <body>
   <canvas class="fx" id="fx" aria-hidden="true"></canvas>
@@ -58,34 +44,23 @@
 
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Devio" data-i18n-label="brandLabel">
-        <!-- Devio wordmark: one stroke weight, a sharp v, a square dot on the i -->
-        <svg class="brand-logo" viewBox="2 4 280 92" aria-hidden="true">
-          <g class="logo-strokes">
-            <circle cx="34" cy="64" r="24" pathLength="1"/>
-            <path d="M58 4V96" pathLength="1"/>
-            <path d="M76 64H124A24 24 0 1 0 117 81" pathLength="1"/>
-            <path d="M140 36L164 86L188 36" pathLength="1"/>
-            <path d="M210 40V96" pathLength="1"/>
-            <circle cx="250" cy="64" r="24" pathLength="1"/>
-          </g>
-          <rect class="logo-dot" x="202" y="8" width="16" height="16"/>
-        </svg>
+      <a href="#top" class="brand" aria-label="Devio Solutions" data-i18n-label="brandLabel">
+        <span class="ds-logo" dir="ltr"><svg class="ds-mark" viewBox="0 10 100 80" aria-hidden="true"><path class="w1" d="M0 10H58V28H8Z"/><path class="w2" d="M10 34H40V44H16Z"/><path class="stem" d="M22 50H40V72H58V90H22Z"/><path class="bowl" d="M58 10A40 40 0 0 1 58 90V72A22 22 0 0 0 58 28Z"/></svg><span class="ds-word"><b>evio</b>Solutions</span></span>
       </a>
 
       <nav class="site-nav" id="siteNav" aria-label="Main" data-i18n-label="navLabel">
         <ul>
           <li><a href="#services" data-i18n="navServices">Services</a></li>
           <li><a href="#work" data-i18n="navWork">Work</a></li>
-          <li><a href="#process" data-i18n="navProcess">How it works</a></li>
           <li><a href="#why" data-i18n="navWhy">Why Devio</a></li>
+          <li><a href="#process" data-i18n="navProcess">How it works</a></li>
         </ul>
         <span class="nav-indicator" aria-hidden="true"></span>
         <a href="#contact" class="btn btn-primary btn-sm" data-i18n="cta">Book a free consultation</a>
       </nav>
 
       <div class="header-actions">
-        <button class="lang-btn" id="langToggle" type="button" data-lang-toggle aria-label="View this page in Arabic">
+        <div class="nx-prefs"><button class="lang-btn" id="langToggle" type="button" data-lang-toggle aria-label="View this page in Arabic">
           <svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.500 12h17M12 3.500c2.600 2.400 3.800 5.200 3.800 8.500s-1.200 6.100-3.800 8.500c-2.600-2.400-3.800-5.200-3.800-8.500S9.400 5.900 12 3.500z"/></svg><span data-lang-label>AR</span>
         </button>
         <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Light theme">
@@ -95,7 +70,8 @@
               <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></svg>
             </span>
           </span>
-        </button>
+        </button></div>
+        <a href="#contact" class="btn btn-primary bk-loud nx-bar-cta"><svg class="bk-cal-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><span data-i18n="cta">Book a free consultation</span></a>
         <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-line menu-line-1" d="M4 8h16"/><path class="menu-line menu-line-2" d="M4 16h16"/></svg>
         </button>
@@ -107,18 +83,18 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero" id="top">
-      <div class="hero-bg" aria-hidden="true"><i class="hero-light"></i></div>
-      <div class="container hero-inner">
+            <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="kicker hero-in" data-i18n="heroKicker">Software studio · Dubai</p>
+          <p class="kicker hero-in" data-i18n="heroKicker">Devio Studio</p>
           <h1 class="hero-words" data-split data-i18n="heroTitle">Software your business <em>runs on.</em></h1>
           <p class="lead hero-in" data-i18n="heroLead">
             Websites, mobile apps and business systems, designed and built by one team,
             from the first idea to launch day.
           </p>
           <div class="hero-actions hero-in">
-            <a href="#contact" class="btn btn-primary"><span data-i18n="cta">Book a free consultation</span> <svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <a href="#contact" class="btn btn-primary bk-loud bk-hero"><svg class="bk-cal-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><span data-i18n="cta">Book a free consultation</span> <svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
             <a href="#work" class="btn btn-ghost" data-i18n="heroWork">See our work</a>
+            <p class="bk-next" hidden><button type="button" class="bk-quick"></button></p>
           </div>
           <ul class="hero-strip hero-in">
             <li><strong data-i18n="strip1T">Web</strong><span data-i18n="strip1P">Sites and web apps</span></li>
@@ -202,22 +178,8 @@
       </div>
     </section>
 
-    <!-- What we make, passing by -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <ul><li data-i18n="tk1">Websites</li><li data-i18n="tk2">Mobile apps</li><li data-i18n="tk3">Online stores</li><li data-i18n="tk4">Booking systems</li><li data-i18n="tk5">Customer portals</li><li data-i18n="tk6">Dashboards</li><li data-i18n="tk7">Business systems</li><li data-i18n="tk8">Brand identity</li></ul>
-        <ul><li data-i18n="tk1">Websites</li><li data-i18n="tk2">Mobile apps</li><li data-i18n="tk3">Online stores</li><li data-i18n="tk4">Booking systems</li><li data-i18n="tk5">Customer portals</li><li data-i18n="tk6">Dashboards</li><li data-i18n="tk7">Business systems</li><li data-i18n="tk8">Brand identity</li></ul>
-      </div>
-    </div>
-
     <!-- One sentence that lights up as you read down the page -->
     <section class="statement" aria-labelledby="statement">
-      <svg class="statement-art" viewBox="0 0 400 400" aria-hidden="true">
-        <g class="orbit o1"><circle cx="200" cy="200" r="70"/><rect x="264" y="194" width="12" height="12"/></g>
-        <g class="orbit o2"><circle cx="200" cy="200" r="130"/><rect x="64" y="194" width="12" height="12"/><rect x="195" y="325" width="10" height="10"/></g>
-        <g class="orbit o3"><circle cx="200" cy="200" r="190"/><rect x="384" y="194" width="12" height="12"/><rect x="195" y="5" width="10" height="10"/></g>
-        <rect class="core" x="182" y="182" width="36" height="36"/>
-      </svg>
       <div class="container">
         <p class="statement-text" id="statement" data-split data-i18n="statement">We plan it, design it, build it and launch it. One team, with you at every step.</p>
       </div>
@@ -333,129 +295,83 @@
           </div>
         </header>
 
-        <ul class="work-grid">
-            <li class="more-item reveal">
-              <div class="demo-window more-frame">
-                <div class="demo-bar" aria-hidden="true">
-                  <span class="demo-dots"><i></i><i></i><i></i></span>
-                  <span class="demo-url"><i class="live-dot is-live"></i>tahselly.com</span>
-                </div>
-                <img src="assets/work/tahselly/owner-dashboard-en.webp" width="1600" height="1000" loading="lazy" alt="Tahselly owner dashboard with collection rate, receivables and a chart of invoiced versus collected" data-i18n-alt="altDashboard" />
+        <div class="wc" role="region" aria-roledescription="carousel" aria-label="Our work" data-i18n-label="wkLabel">
+        <ul class="wc-stage">
+          <li class="wc-slide is-active" role="group" aria-roledescription="slide" aria-label="1 / 3">
+            <div class="wc-media"><img class="wc-shot" src="assets/work/tahselly/owner-dashboard-en.webp" width="1600" height="1000" alt="Tahselly owner dashboard with collection rate, receivables and a chart of invoiced versus collected" data-i18n-alt="altDashboard" draggable="false" /></div>
+            <div class="wk-brief">
+              <p class="wk-meta wc-in"><span data-i18n="caseMeta">Collections software · UAE</span> <span class="wk-tag" data-i18n="latest">Latest</span></p>
+              <h3 class="wk-name wc-in" data-i18n="caseName">Tahselly</h3>
+              <div class="wk-desc-wrap wc-in">
+                <p class="wk-desc" id="wk-d-tahselly" data-i18n="caseText">A subscription product that gets companies paid on time. It imports invoices straight from Excel, reminds each client by email and WhatsApp before and after the due date, and shows owners what is due, overdue and collected on one screen.</p>
+                <button class="wk-readmore" type="button" aria-expanded="false" aria-controls="wk-d-tahselly" hidden>View more</button>
               </div>
-              <div class="more-body">
-                <p class="more-meta"><span data-i18n="caseMeta">Collections software · UAE</span> <span class="more-badge" data-i18n="latest">Latest</span></p>
-                <h4 data-i18n="caseName">Tahselly</h4>
-                <p class="more-text" data-i18n="caseText">A subscription product that gets companies paid on time. It imports invoices straight from Excel, reminds each client by email and WhatsApp before and after the due date, and shows owners what is due, overdue and collected on one screen.</p>
-                <ul class="gets more-gets">
-                  <li data-i18n="case1">Reminders go out on their own every morning</li>
-                  <li data-i18n="case2">Recording a payment closes the invoice</li>
-                  <li data-i18n="case3">Owners, managers and staff each get their own view</li>
-                </ul>
-                <dl class="case-did more-did">
-                  <dt data-i18n="caseDidT">What we did</dt>
-                  <dd data-i18n="caseDid">Product planning, interface design, development, launch and the launch film</dd>
-                </dl>
-                <div class="more-actions">
-                  <a class="text-link more-link" href="https://tahselly.com" target="_blank" rel="noopener" aria-label="Visit Tahselly" data-i18n-label="caseGo"><span data-i18n="moreVisit">Visit the site</span> <svg class="btn-arrow btn-arrow-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-                  <button class="text-link more-link" type="button" id="filmOpen"><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg><span data-i18n="caseFilm">Watch the film (1 min)</span></button>
-                </div>
+              <ul class="gets wk-gets wc-in">
+                <li data-i18n="case1">Reminders go out on their own every morning</li>
+                <li data-i18n="case2">Recording a payment closes the invoice</li>
+                <li data-i18n="case3">Owners, managers and staff each get their own view</li>
+              </ul>
+              <div class="wk-actions wc-in">
+                <a class="text-link more-link" href="https://tahselly.com" target="_blank" rel="noopener" aria-label="Visit Tahselly" data-i18n-label="caseGo"><span data-i18n="moreVisit">Visit the site</span> <svg class="btn-arrow btn-arrow-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+                <button class="text-link more-link" type="button" id="filmOpen"><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg><span data-i18n="caseFilm">Watch the film (1 min)</span></button>
               </div>
-            </li>
-            <li class="more-item reveal">
-              <div class="demo-window more-frame">
-                <div class="demo-bar" aria-hidden="true">
-                  <span class="demo-dots"><i></i><i></i><i></i></span>
-                  <span class="demo-url"><i class="live-dot is-live"></i>seva-store.com</span>
-                </div>
-                <img src="assets/work/seva/home.webp" width="1600" height="1000" loading="lazy" alt="Home page of the Seva fashion shop" data-i18n-alt="altSeva" />
+            </div>
+          </li>
+          <li class="wc-slide" role="group" aria-roledescription="slide" aria-label="2 / 3" inert>
+            <div class="wc-media"><img class="wc-shot" src="assets/work/seva/home.webp" width="1600" height="1000" loading="lazy" alt="Home page of the Seva fashion shop" data-i18n-alt="altSeva" draggable="false" /></div>
+            <div class="wk-brief">
+              <p class="wk-meta wc-in"><span data-i18n="more1M">Fashion e-commerce · Egypt</span></p>
+              <h3 class="wk-name wc-in" data-i18n="more1H">Seva Store</h3>
+              <div class="wk-desc-wrap wc-in">
+                <p class="wk-desc" id="wk-d-seva" data-i18n="more1P">A complete online store for a Cairo fashion label selling abayas, womenswear and accessories. Shoppers browse new collections, choose colour and size, pay the way that suits them and follow their order to the door.</p>
+                <button class="wk-readmore" type="button" aria-expanded="false" aria-controls="wk-d-seva" hidden>View more</button>
               </div>
-              <div class="more-body">
-                <p class="more-meta" data-i18n="more1M">Fashion e-commerce · Egypt</p>
-                <h4 data-i18n="more1H">Seva Store</h4>
-                <p class="more-text" data-i18n="more1P">A complete online store for a Cairo fashion label selling abayas, womenswear and accessories. Shoppers browse new collections, choose colour and size, pay the way that suits them and follow their order to the door.</p>
-                <ul class="gets more-gets">
+              <ul class="gets wk-gets wc-in">
                 <li data-i18n="more1G1">Cash on delivery, Vodafone Cash and InstaPay at checkout</li>
                 <li data-i18n="more1G2">Stock and sold-out sizes update with every order</li>
                 <li data-i18n="more1G3">Delivery to every governorate, with live order tracking</li>
-                </ul>
-                <dl class="case-did more-did">
-                  <dt data-i18n="caseDidT">What we did</dt>
-                  <dd data-i18n="more1D">Store design, product catalogue, checkout and payments, order tracking and launch</dd>
-                </dl>
+              </ul>
+              <div class="wk-actions wc-in">
                 <a class="text-link more-link" href="https://seva-store.com/" target="_blank" rel="noopener" aria-label="Visit Seva Store" data-i18n-label="more1Go"><span data-i18n="moreVisit">Visit the site</span> <svg class="btn-arrow btn-arrow-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
               </div>
-            </li>
-            <li class="more-item reveal">
-              <div class="demo-window more-frame">
-                <div class="demo-bar" aria-hidden="true">
-                  <span class="demo-dots"><i></i><i></i><i></i></span>
-                  <span class="demo-url"><i class="live-dot is-live"></i>pipeline-9944d.web.app</span>
-                </div>
-                <img src="assets/work/cladflo/home.webp" width="1600" height="1000" loading="lazy" alt="Home page of CladFlo with its client dashboard" data-i18n-alt="altCladflo" />
+            </div>
+          </li>
+          <li class="wc-slide" role="group" aria-roledescription="slide" aria-label="3 / 3" inert>
+            <div class="wc-media"><img class="wc-shot" src="assets/work/cladflo/home.webp" width="1600" height="1000" loading="lazy" alt="Home page of CladFlo with its client dashboard" data-i18n-alt="altCladflo" draggable="false" /></div>
+            <div class="wk-brief">
+              <p class="wk-meta wc-in"><span data-i18n="more2M">Sales and CRM software · Dubai</span></p>
+              <h3 class="wk-name wc-in" data-i18n="more2H">CladFlo</h3>
+              <div class="wk-desc-wrap wc-in">
+                <p class="wk-desc" id="wk-d-cladflo" data-i18n="more2P">A sales workspace for a Dubai business development team. Every lead moves through a visual pipeline, meetings become minutes with decisions and action items, and follow-ups land on a shared calendar so nothing slips.</p>
+                <button class="wk-readmore" type="button" aria-expanded="false" aria-controls="wk-d-cladflo" hidden>View more</button>
               </div>
-              <div class="more-body">
-                <p class="more-meta" data-i18n="more2M">Sales and CRM software · Dubai</p>
-                <h4 data-i18n="more2H">CladFlo</h4>
-                <p class="more-text" data-i18n="more2P">A sales workspace for a Dubai business development team. Every lead moves through a visual pipeline, meetings become minutes with decisions and action items, and follow-ups land on a shared calendar so nothing slips.</p>
-                <ul class="gets more-gets">
+              <ul class="gets wk-gets wc-in">
                 <li data-i18n="more2G1">A drag-and-drop pipeline from first lead to active client, with deal forecasts</li>
                 <li data-i18n="more2G2">Meeting minutes with decisions and action items, drafted from the call transcript</li>
                 <li data-i18n="more2G3">Tasks, time tracking, invoices and team chat in one place</li>
-                </ul>
-                <dl class="case-did more-did">
-                  <dt data-i18n="caseDidT">What we did</dt>
-                  <dd data-i18n="more2D">Product planning, interface design, development and launch</dd>
-                </dl>
+              </ul>
+              <div class="wk-actions wc-in">
                 <a class="text-link more-link" href="https://pipeline-9944d.web.app" target="_blank" rel="noopener" aria-label="Visit CladFlo" data-i18n-label="more2Go"><span data-i18n="moreVisit">Visit the site</span> <svg class="btn-arrow btn-arrow-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
               </div>
-            </li>
+            </div>
+          </li>
         </ul>
+        <div class="wc-ov"><button class="icon-btn wc-prev" type="button" aria-label="Previous project" data-i18n-label="wkPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="icon-btn wc-next" type="button" aria-label="Next project" data-i18n-label="wkNextP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        <div class="wc-bar">
+          <div class="wc-ctrl"><button class="icon-btn wc-prev" type="button" aria-label="Previous project" data-i18n-label="wkPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="icon-btn wc-next" type="button" aria-label="Next project" data-i18n-label="wkNextP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+          <button class="wc-upnext" type="button"><span data-i18n="wkUp">Next</span> <b class="wc-upnext-name"></b></button>
+          <div class="wc-auto">
+            <button class="wc-play" type="button" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+            <span class="wc-timer" aria-hidden="true"><i></i></span>
+          </div>
+        </div>
+        <div class="wc-scrub" role="slider" tabindex="0" aria-label="Project" data-i18n-label="wkScrub" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span class="wc-rail"><i class="wc-fill"></i></span><span class="wc-tip" aria-hidden="true"></span></div>
+      </div>
       </div>
     </section>
 
     <!-- Process -->
-    <section class="section" id="process" aria-labelledby="process-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <div>
-            <p class="kicker" data-i18n="procKicker">Process</p>
-            <h2 id="process-title" data-i18n="procTitle">Four steps from idea to launch</h2>
-          </div>
-          <p data-i18n="procLead">You always know where your project is and what comes next.</p>
-        </header>
-
-        <ol class="steps">
-          <li class="scanline" aria-hidden="true"></li>
-          <li class="step reveal">
-            <span class="step-num">01</span>
-            <h3 data-i18n="step1H">Tell us your idea</h3>
-            <p data-i18n="step1P">A short call about your goals and your customers. No technical knowledge needed.</p>
-            <p class="step-get" data-i18n="step1G">You get a clear plan for version one</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-num">02</span>
-            <h3 data-i18n="step2H">Experience it before it is built</h3>
-            <p data-i18n="step2P">We turn the plan into an interactive prototype: a realistic, clickable version of your product you can explore and refine before development begins.</p>
-            <p class="step-get" data-i18n="step2G">You get a prototype to approve before we build</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-num">03</span>
-            <h3 data-i18n="step3H">Watch it built</h3>
-            <p data-i18n="step3P">A short demo every week, so you can steer early and there are no surprises.</p>
-            <p class="step-get" data-i18n="step3G">You get working progress every week</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-num">04</span>
-            <h3 data-i18n="step4H">Launch and grow</h3>
-            <p data-i18n="step4P">We put it live, watch how people use it and keep improving it with you.</p>
-            <p class="step-get" data-i18n="step4G">You get a live product and ongoing support</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Why Devio -->
-    <section class="section section-tint" id="why" aria-labelledby="why-title">
+    <section class="section" id="why" aria-labelledby="why-title">
       <div class="container why-inner">
         <div class="why-copy reveal">
           <p class="kicker" data-i18n="navWhy">Why Devio</p>
@@ -496,6 +412,49 @@
       </div>
     </section>
 
+    <section class="section section-tint" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="kicker" data-i18n="procKicker">Process</p>
+            <h2 id="process-title" data-i18n="procTitle">Four steps from idea to launch</h2>
+          </div>
+          <p data-i18n="procLead">You always know where your project is and what comes next.</p>
+        </header>
+
+        <ol class="steps">
+          <li class="scanline" aria-hidden="true"></li>
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <h3 data-i18n="step1H">Tell us your idea</h3>
+            <p data-i18n="step1P">A short call about your goals and your customers. No technical knowledge needed.</p>
+            <p class="step-get" data-i18n="step1G">You get a clear plan for version one</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">02</span>
+            <h3 data-i18n="step2H">Experience it before it is built</h3>
+            <p data-i18n="step2P">We turn the plan into an interactive prototype: a realistic, clickable version of your product you can explore and refine before development begins.</p>
+            <p class="step-get" data-i18n="step2G">You get a prototype to approve before we build</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">03</span>
+            <h3 data-i18n="step3H">Watch it built</h3>
+            <p data-i18n="step3P">A short demo every week, so you can steer early and there are no surprises.</p>
+            <p class="step-get" data-i18n="step3G">You get working progress every week</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">04</span>
+            <h3 data-i18n="step4H">Launch and grow</h3>
+            <p data-i18n="step4P">We put it live, watch how people use it and keep improving it with you.</p>
+            <p class="step-get" data-i18n="step4G">You get a live product and ongoing support</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Why Devio -->
+    
+
     <!-- Contact -->
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container contact-inner">
@@ -503,14 +462,16 @@
           <p class="kicker" data-i18n="contactKicker">Contact</p>
           <h2 id="contact-title" data-i18n="contactTitle">Let's talk about your project.</h2>
           <p class="contact-lead" data-i18n="contactLead">Book a free consultation or tell us what you want to build. We reply within 24 hours to set a time or share a first plan, free of charge.</p>
-          <ul class="contact-lines">
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.500 7 8.500 6 8.500-6"/></svg>
-              <a href="mailto:info@deviosolutions.tech" dir="ltr">info@deviosolutions.tech</a>
+          <ul class="ct-lines">
+            <li class="ct-row">
+              <span class="ct-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.500 7 8.500 6 8.500-6"/></svg></span>
+              <span class="ct-txt"><span class="ct-label" data-i18n="ctEmail">Email</span><a href="mailto:info@deviosolutions.tech" dir="ltr">info@deviosolutions.tech</a></span>
+              <button class="ct-act ct-copy" type="button" data-copy="info@deviosolutions.tech" data-i18n="ctCopy">Copy</button>
             </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 19.500l1.100-3.900A8 8 0 1 1 8.600 18.600z"/><path d="M9.200 8.600c.2 2.800 2.400 5 5.200 5.300l1.200-1.200-1.900-.9-.8.8a4 4 0 0 1-2-2l.8-.8-.9-1.900z"/></svg>
-              <a href="https://wa.me/971568640530" target="_blank" rel="noopener"><span data-i18n="contactWa">WhatsApp</span>&nbsp;<span dir="ltr">+971 56 864 0530</span></a>
+            <li class="ct-row">
+              <span class="ct-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 19.500l1.100-3.900A8 8 0 1 1 8.600 18.600z"/><path d="M9.200 8.600c.2 2.800 2.400 5 5.200 5.300l1.200-1.200-1.900-.9-.8.8a4 4 0 0 1-2-2l.8-.8-.9-1.900z"/></svg></span>
+              <span class="ct-txt"><span class="ct-label" data-i18n="contactWa">WhatsApp</span><a href="https://wa.me/971568640530" target="_blank" rel="noopener" dir="ltr">+971 56 864 0530</a></span>
+              <a class="ct-act" href="https://wa.me/971568640530" target="_blank" rel="noopener" data-i18n="ctChat">Open chat</a>
             </li>
           </ul>
           <dl class="presence">
@@ -521,65 +482,44 @@
                 <span data-i18n="presHq">Dubai, United Arab Emirates</span>
               </dd>
             </div>
-            <div class="presence-row">
-              <dt data-i18n="presMarketsT">Clients across the region</dt>
-              <dd>
-                <ul class="markets">
-                  <li data-i18n="mkGulf">Gulf states</li>
-                  <li data-i18n="mkEgypt">Egypt</li>
-                  <li data-i18n="mkSyria">Syria</li>
-                </ul>
-              </dd>
-            </div>
           </dl>
         </div>
 
-        <form class="contact-form reveal" id="contactForm" novalidate>
-          <div class="field-row">
+        <form class="ct-form reveal" id="ctForm" novalidate aria-labelledby="ct-form-h">
+          <p class="kicker" data-i18n="bkKicker">Free consultation · 30 minutes</p>
+          <h3 id="ct-form-h" data-i18n="ctFormH">Tell us about your project</h3>
+          <ol class="ct-steps"><li class="is-on" data-i18n="bkStep0">Your details</li><li data-i18n="bkStep1">Day and time</li><li data-i18n="bkStep2">Confirm</li></ol>
+          <p class="ct-picked" hidden><span class="ct-picked-t"></span><button class="bk-change" type="button" data-i18n="bkChange">Change</button></p>
+          <div class="ct-pair">
             <div class="field">
-              <label for="name" data-i18n="fName">Your name</label>
-              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error" />
-              <p class="field-error" id="name-error"></p>
+              <label for="ctName" data-i18n="fName">Your name</label>
+              <input id="ctName" name="ctName" autocomplete="name" />
+              <p class="field-error" hidden></p>
             </div>
             <div class="field">
-              <label for="email" data-i18n="fEmail">Email or mobile</label>
-              <div class="contact-input" dir="ltr">
-                <select id="country" name="country" aria-label="Country code" data-i18n-label="fCountry" hidden></select>
-                <input type="text" id="email" name="email" autocomplete="email" dir="ltr" required aria-describedby="email-error" />
-              </div>
-              <p class="field-error" id="email-error"></p>
+              <label for="ctContact" data-i18n="fEmail">Email or mobile</label>
+              <input id="ctContact" name="ctContact" autocomplete="email" dir="ltr" />
+              <p class="field-error" hidden></p>
             </div>
           </div>
-
-          <fieldset class="field">
+          <fieldset class="field ct-need">
             <legend data-i18n="fNeed">What do you need?</legend>
-            <div class="choices" id="service">
-              <label class="choice"><input type="radio" name="service" value="Free consultation" required /><span data-i18n="c0">Free consultation</span></label>
-              <label class="choice"><input type="radio" name="service" value="Website" /><span data-i18n="c1">Website</span></label>
-              <label class="choice"><input type="radio" name="service" value="Mobile app" /><span data-i18n="c2">Mobile app</span></label>
-              <label class="choice"><input type="radio" name="service" value="Business software" /><span data-i18n="c3">Business software</span></label>
-              <label class="choice"><input type="radio" name="service" value="Design or branding" /><span data-i18n="c4">Design or branding</span></label>
-              <label class="choice"><input type="radio" name="service" value="Not sure yet" /><span data-i18n="c5">Not sure yet</span></label>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="ctNeed" value="Free consultation" /><span data-i18n="c0">Free consultation</span></label>
+              <label class="choice"><input type="radio" name="ctNeed" value="Website" /><span data-i18n="c1">Website</span></label>
+              <label class="choice"><input type="radio" name="ctNeed" value="Mobile app" /><span data-i18n="c2">Mobile app</span></label>
+              <label class="choice"><input type="radio" name="ctNeed" value="Business software" /><span data-i18n="c3">Business software</span></label>
+              <label class="choice"><input type="radio" name="ctNeed" value="Design or branding" /><span data-i18n="c4">Design or branding</span></label>
+              <label class="choice"><input type="radio" name="ctNeed" value="Not sure yet" /><span data-i18n="c5">Not sure yet</span></label>
             </div>
-            <p class="field-error" id="service-error"></p>
+            <p class="field-error" hidden></p>
           </fieldset>
-
           <div class="field">
-            <label for="message" data-i18n="fMsg">How can we help?</label>
-            <textarea id="message" name="message" rows="5" required aria-describedby="message-hint message-error"></textarea>
-            <p class="field-hint" id="message-hint" data-i18n="fHint">Tell us about your business and what you have in mind, or when suits you for a call.</p>
-            <p class="field-error" id="message-error"></p>
+            <label for="ctMsg"><span data-i18n="fMsg">How can we help?</span> <span class="ct-opt" data-i18n="ctMsgOpt">(optional)</span></label>
+            <textarea id="ctMsg" name="ctMsg" rows="3"></textarea>
           </div>
-
-          <!-- spam trap: people never see it, bots fill it in -->
-          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
-
-          <div class="form-foot">
-            <button type="submit" class="btn btn-primary" id="submitBtn">
-              <span class="btn-label" data-i18n="fSend">Send request</span>
-            </button>
-            <p class="form-note" id="formNote" role="status"></p>
-          </div>
+          <input class="bk-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn btn-primary bk-loud ct-cta" type="submit"><svg class="bk-cal-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><span data-i18n="ctNext">Continue to pick a time</span></button>
         </form>
       </div>
     </section>
@@ -588,29 +528,11 @@
   <footer class="site-footer">
     <span class="scanline" aria-hidden="true"></span>
     <div class="container">
-      <div class="footer-cta reveal">
-        <div>
-          <p class="kicker" data-i18n="footKicker">Next step</p>
-          <h2 data-i18n="footTitle">Have an idea? Let's put it on screen.</h2>
-        </div>
-        <a href="#contact" class="btn btn-primary"><span data-i18n="cta">Book a free consultation</span> <svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      </div>
 
       <div class="footer-grid">
         <div class="footer-brand reveal">
-          <svg class="footer-logo" viewBox="2 4 280 92" role="img" aria-label="Devio" data-i18n-label="brandLabel">
-            <g class="logo-strokes">
-              <circle cx="34" cy="64" r="24" pathLength="1"/>
-              <path d="M58 4V96" pathLength="1"/>
-              <path d="M76 64H124A24 24 0 1 0 117 81" pathLength="1"/>
-              <path d="M140 36L164 86L188 36" pathLength="1"/>
-              <path d="M210 40V96" pathLength="1"/>
-              <circle cx="250" cy="64" r="24" pathLength="1"/>
-            </g>
-            <rect class="logo-dot" x="202" y="8" width="16" height="16"/>
-          </svg>
+          <span class="footer-logo" role="img" aria-label="Devio Solutions" data-i18n-label="brandLabel"><span class="ds-logo" dir="ltr"><svg class="ds-mark" viewBox="0 10 100 80" aria-hidden="true"><path class="w1" d="M0 10H58V28H8Z"/><path class="w2" d="M10 34H40V44H16Z"/><path class="stem" d="M22 50H40V72H58V90H22Z"/><path class="bowl" d="M58 10A40 40 0 0 1 58 90V72A22 22 0 0 0 58 28Z"/></svg><span class="ds-word"><b>evio</b>Solutions</span></span></span>
           <p data-i18n="footLegal">Websites, apps and software for growing businesses.</p>
-          <p class="footer-status"><i class="live-dot is-live" aria-hidden="true"></i><span data-i18n="footStatus">Taking on new projects</span></p>
         </div>
 
         <nav class="footer-col reveal" aria-label="Services" data-i18n-label="navServices">
@@ -629,8 +551,8 @@
           <h3 data-i18n="footStudio">Studio</h3>
           <ul>
             <li><a href="#work" data-i18n="navWork">Work</a></li>
-            <li><a href="#process" data-i18n="navProcess">How it works</a></li>
             <li><a href="#why" data-i18n="navWhy">Why Devio</a></li>
+            <li><a href="#process" data-i18n="navProcess">How it works</a></li>
             <li><a href="#contact" data-i18n="contactKicker">Contact</a></li>
           </ul>
         </nav>
@@ -661,6 +583,86 @@
     </button>
   </dialog>
 
+
+  <dialog class="bk" id="booking" aria-labelledby="bk-title" data-step="pick">
+    <span class="bk-grab" aria-hidden="true"></span>
+    <header class="bk-head">
+      <div>
+        <p class="kicker" data-i18n="bkKicker">Free consultation · 30 minutes</p>
+        <h2 id="bk-title" data-i18n="bkTitle">Pick a day and time</h2>
+      </div>
+      <button class="icon-btn bk-close" type="button" aria-label="Close" data-i18n-label="bkClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <ol class="bk-steps"><li data-s="0"><i></i><span data-i18n="bkStep0">Your details</span></li><li data-s="1"><i></i><span data-i18n="bkStep1">Day and time</span></li><li data-s="2"><i></i><span data-i18n="bkStep2">Confirm</span></li></ol>
+    </header>
+    <div class="bk-scroll">
+      <div class="bk-mine" hidden>
+        <span class="bk-done-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
+        <h3 data-i18n="bkMineH">You already have a consultation booked</h3>
+        <p class="bk-mine-when" hidden></p>
+        <p class="bk-mine-text" data-i18n="bkMineP">You can book another one once this consultation has taken place. To change the time, write to us:</p>
+        <p class="bk-reach"><a href="mailto:info@deviosolutions.tech" dir="ltr">info@deviosolutions.tech</a><a href="https://wa.me/971568640530" target="_blank" rel="noopener" dir="ltr">+971 56 864 0530</a></p>
+        <button class="btn btn-primary btn-sm bk-done-btn" type="button" data-i18n="bkDoneBtn">Done</button>
+      </div>
+      <div class="bk-mine bk-down" hidden>
+        <h3 data-i18n="bkDownH">We could not reach the booking calendar</h3>
+        <p class="bk-mine-text" data-i18n="bkDownP">Please write to us and we will find a time with you:</p>
+        <p class="bk-reach"><a href="mailto:info@deviosolutions.tech" dir="ltr">info@deviosolutions.tech</a><a href="https://wa.me/971568640530" target="_blank" rel="noopener" dir="ltr">+971 56 864 0530</a></p>
+        <button class="btn btn-primary btn-sm bk-done-btn" type="button" data-i18n="bkDoneBtn">Done</button>
+      </div>
+      <div class="bk-body">
+        <section class="bk-cal">
+          <div class="bk-month">
+            <p class="bk-month-label" aria-live="polite"></p>
+            <div class="bk-arrows">
+              <button class="icon-btn bk-prev" type="button" aria-label="Previous month" data-i18n-label="bkPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <button class="icon-btn bk-next-month" type="button" aria-label="Next month" data-i18n-label="bkNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="bk-dow" aria-hidden="true"></div>
+          <div class="bk-days"></div>
+          <div class="bk-strip"></div>
+          <ul class="bk-legend">
+            <li><i class="l-open"></i><span data-i18n="bkOpen">Available</span></li>
+            <li><i class="l-few"></i><span data-i18n="bkFew">A few times left</span></li>
+            <li><i class="l-full"></i><span data-i18n="bkFull">Fully booked</span></li>
+          </ul>
+        </section>
+        <section class="bk-side">
+          <p class="bk-alert" role="alert" hidden></p>
+          <div class="bk-pick">
+            <p class="bk-day-label"></p>
+            <p class="bk-tz" data-i18n="bkTz">Times are in Dubai time (GST).</p>
+            <div class="bk-slots"></div>
+          </div>
+          <form class="bk-form" novalidate hidden>
+            <dl class="bk-sum">
+              <div class="bk-sum-row"><dt data-i18n="bkWhen">Time</dt><dd class="bk-summary-text"></dd><button class="bk-change" type="button" data-i18n="bkChange">Change</button></div>
+              <div class="bk-sum-row"><dt data-i18n="bkWho">Your details</dt><dd class="bk-sum-who" dir="auto"></dd><button class="bk-change bk-edit" type="button" data-i18n="bkEdit">Edit</button></div>
+              <div class="bk-sum-row"><dt data-i18n="bkNeed">You need</dt><dd class="bk-sum-need"></dd></div>
+              <div class="bk-sum-row bk-sum-msg-row"><dt data-i18n="bkMsg">Message</dt><dd class="bk-sum-msg" dir="auto"></dd></div>
+            </dl>
+            <button class="btn btn-primary bk-loud" type="submit"><span data-i18n="bkConfirm">Confirm booking</span></button>
+          </form>
+          <div class="bk-done" hidden>
+            <div class="bk-done-badge" aria-hidden="true">
+              <span class="bk-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="bk-ring"></span>
+              <span class="bk-done-ic"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            </div>
+            <h3 class="bk-rise" data-i18n="bkDoneH">You're booked in</h3>
+            <div class="bk-ticket bk-rise">
+              <div class="bk-ticket-date"><span class="t-dow"></span><span class="t-day"></span><span class="t-mon"></span></div>
+              <div class="bk-ticket-info"><span class="t-time"></span><span class="t-tz" data-i18n="bkTz2">Dubai time · 30 minutes</span><span class="t-type" data-i18n="c0">Free consultation</span></div>
+            </div>
+            <p class="bk-done-text bk-rise" aria-live="polite"></p>
+            <button class="btn btn-primary bk-done-btn bk-rise" type="button" data-i18n="bkDoneBtn">Done</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
   <script src="js/main.js"></script>
+  <script src="js/work.js"></script>
+  <script src="js/booking.js"></script>
 </body>
 </html>

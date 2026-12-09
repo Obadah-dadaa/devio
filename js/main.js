@@ -2,10 +2,12 @@
    Devio — main script
    ========================================================= */
 
-const contactEmail = "info@deviosolutions.tech";
 const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const staggerStep = 70;
+// the Laravel app behind the work slider and the booking calendar; the one place its address lives
+const apiBase = document.querySelector('meta[name="api-base"]').content;
+const api = (path, init = {}) => fetch(apiBase + path, { ...init, headers: { Accept: "application/json", ...init.headers }, signal: AbortSignal.timeout(15000) });
 
 /* ---------------------------------------------------------
    1. LANGUAGE
@@ -14,7 +16,7 @@ const staggerStep = 70;
    --------------------------------------------------------- */
 const ar = {
   skip: "تخطَّ إلى المحتوى",
-  brandLabel: "ديفيو",
+  brandLabel: "ديفيو سوليوشنز",
   navLabel: "القائمة الرئيسية",
   navServices: "خدماتنا",
   navProcess: "كيف نعمل",
@@ -22,7 +24,7 @@ const ar = {
   navWhy: "لماذا ديفيو",
   cta: "احجز استشارة مجانية",
 
-  heroKicker: "استوديو برمجيات · دبي",
+  heroKicker: "ديفيو ستوديو",
   heroTitle: "برمجيات <em>يعتمد عليها</em> عملك.",
   heroLead: "مواقع وتطبيقات جوال وأنظمة أعمال، يصمّمها ويبنيها فريق واحد، من الفكرة الأولى إلى يوم الإطلاق.",
   heroWork: "شاهد أعمالنا",
@@ -37,14 +39,6 @@ const ar = {
   hsDesign: "التصميم",
   hsBuild: "البناء",
   hsLaunch: "الإطلاق",
-  tk1: "مواقع",
-  tk2: "تطبيقات جوال",
-  tk3: "متاجر إلكترونية",
-  tk4: "أنظمة حجز",
-  tk5: "بوابات عملاء",
-  tk6: "لوحات تحكم",
-  tk7: "أنظمة أعمال",
-  tk8: "هوية بصرية",
   statement: "نخطّط ونصمّم ونبني ونطلق. فريق واحد، معك في كل خطوة.",
 
   svcTitle: "ماذا نبني لك",
@@ -113,8 +107,6 @@ const ar = {
   case1: "التذكيرات تُرسل تلقائياً كل صباح",
   case2: "تسجيل الدفعة يُغلق الفاتورة",
   case3: "للمالك والمدير والموظف واجهة خاصة بكلٍّ منهم",
-  caseDidT: "ما قمنا به",
-  caseDid: "تخطيط المنتج، تصميم الواجهات، البرمجة، الإطلاق وفيلم الإطلاق",
   caseFilm: "شاهد الفيلم (دقيقة)",
   moreVisit: "زُر الموقع",
   more1H: "متجر سيفا",
@@ -123,7 +115,6 @@ const ar = {
   more1G1: "الدفع عند الاستلام وفودافون كاش وإنستاباي",
   more1G2: "المخزون والمقاسات المنتهية تتحدّث مع كل طلب",
   more1G3: "توصيل لكل المحافظات مع تتبّع الطلب لحظة بلحظة",
-  more1D: "تصميم المتجر، وكتالوج المنتجات، والدفع، وتتبّع الطلبات، والإطلاق",
   more1Go: "زُر متجر سيفا",
   more2H: "كلادفلو",
   more2M: "نظام مبيعات وإدارة عملاء · دبي",
@@ -131,7 +122,6 @@ const ar = {
   more2G1: "مسار مبيعات بالسحب والإفلات من أول تواصل حتى العميل الفعلي، مع توقّع قيمة الصفقات",
   more2G2: "محاضر اجتماعات بقراراتها ومهامها تُصاغ من نص المكالمة",
   more2G3: "المهام وتتبّع الوقت والفواتير ودردشة الفريق في مكان واحد",
-  more2D: "تخطيط المنتج، وتصميم الواجهات، والتطوير، والإطلاق",
   more2Go: "زُر كلادفلو",
   altSeva: "الصفحة الرئيسية لمتجر سيفا للأزياء",
   altCladflo: "الصفحة الرئيسية لكلادفلو مع لوحة العملاء",
@@ -152,14 +142,9 @@ const ar = {
   contactLead: "احجز استشارة مجانية أو أخبرنا بما تريد بناءه. نردّ خلال 24 ساعة لنحدد موعداً أو نشاركك خطة أولية، مجاناً.",
   presHqT: "المقرّ الرئيسي",
   presHq: "دبي، الإمارات العربية المتحدة",
-  presMarketsT: "عملاؤنا في المنطقة",
-  mkGulf: "دول الخليج",
-  mkEgypt: "مصر",
-  mkSyria: "سوريا",
   contactWa: "واتساب",
   fName: "اسمك",
   fEmail: "البريد الإلكتروني أو رقم الجوال",
-  fCountry: "رمز الدولة",
   fNeed: "ماذا تحتاج؟",
   c0: "استشارة مجانية",
   c1: "موقع",
@@ -168,12 +153,7 @@ const ar = {
   c4: "تصميم أو هوية",
   c5: "لست متأكداً بعد",
   fMsg: "كيف يمكننا مساعدتك؟",
-  fHint: "أخبرنا عن عملك وما يدور في ذهنك، أو الوقت المناسب لك للمكالمة.",
-  fSend: "أرسل طلبك",
 
-  footKicker: "الخطوة التالية",
-  footTitle: "عندك فكرة؟ لنضعها على الشاشة.",
-  footStatus: "نستقبل مشاريع جديدة",
   footStudio: "الاستوديو",
   fs1: "مواقع",
   fs2: "الطلب والحجز",
@@ -188,6 +168,46 @@ const ar = {
   footTop: "العودة للأعلى",
   filmLabel: "فيلم إطلاق تحصيلي",
   close: "إغلاق",
+
+  wkLabel: "أعمالنا",
+  wkPrev: "المشروع السابق",
+  wkNextP: "المشروع التالي",
+  wkUp: "التالي",
+  wkScrub: "المشروع",
+
+  ctFormH: "أخبرنا عن مشروعك",
+  ctMsgOpt: "(اختياري)",
+  ctNext: "تابع لاختيار الموعد",
+  ctEmail: "البريد الإلكتروني",
+  ctChat: "افتح المحادثة",
+  ctCopy: "نسخ",
+
+  bkKicker: "استشارة مجانية · 30 دقيقة",
+  bkTitle: "اختر اليوم والوقت",
+  bkClose: "إغلاق",
+  bkPrev: "الشهر السابق",
+  bkNext: "الشهر التالي",
+  bkStep0: "بياناتك",
+  bkStep1: "اليوم والوقت",
+  bkStep2: "تأكيد",
+  bkOpen: "متاح",
+  bkFew: "مواعيد قليلة متبقية",
+  bkFull: "محجوز بالكامل",
+  bkTz: "المواعيد بتوقيت دبي.",
+  bkTz2: "بتوقيت دبي · 30 دقيقة",
+  bkWhen: "الموعد",
+  bkWho: "بياناتك",
+  bkNeed: "ما تحتاجه",
+  bkMsg: "رسالتك",
+  bkChange: "تغيير",
+  bkEdit: "تعديل",
+  bkConfirm: "تأكيد الحجز",
+  bkDoneH: "تم حجز موعدك",
+  bkDoneBtn: "تم",
+  bkMineH: "لديك استشارة محجوزة بالفعل",
+  bkMineP: "يمكنك حجز استشارة أخرى بعد انتهاء هذه. لتغيير الموعد، راسلنا:",
+  bkDownH: "تعذّر الوصول إلى تقويم الحجز",
+  bkDownP: "راسلنا وسنجد معك وقتًا مناسبًا:",
 };
 
 /* lines that only exist in script: captions, form messages, button labels */
@@ -204,19 +224,31 @@ const ui = {
     capLaunch: "It goes live, and we stay to keep improving it.",
     menuOpen: "Open menu",
     menuClose: "Close menu",
-    errName: "Please tell us your name.",
-    errEmailEmpty: "Please add your email or mobile number so we can reply.",
-    errEmail: "Please enter a valid email address or mobile number.",
-    errPhone: "Enter a valid {country} mobile number, like {example}.",
-    phOr: "or",
-    otherCountry: "Other",
-    errIntl: "Start with the country code, like +44 7400 123456.",
-    errService: 'Pick the closest option, or choose "Not sure yet".',
-    errMessage: "A sentence or two helps us reply properly.",
-    errForm: "Please fix the highlighted fields.",
-    busy: "Sending…",
-    sent: "Thank you, your request is on its way. We will reply within 24 hours.",
-    failed: "We couldn't send it just now. Please email us at",
+    wkMore: "View more",
+    wkLess: "View less",
+    wkPause: "Pause the slideshow",
+    wkPlay: "Play the slideshow",
+    visit: "Visit the site",
+    film: "Watch the film (1 min)",
+    errName: "Please enter your name.",
+    errContact: "Enter a valid email or mobile number.",
+    errNeed: "Choose what you need.",
+    loading: "Loading times…",
+    taken: "This time was just taken. Please pick another.",
+    tooMany: "Too many tries, please wait a bit and try again.",
+    busy: "Booking…",
+    booked: "Booked",
+    your: "Your time",
+    closed: "Closed",
+    full: "Fully booked",
+    free: (n) => `${n} times free`,
+    next: "Next free time:",
+    mine: "Your consultation:",
+    held: "Time you picked:",
+    copy: "Copy",
+    copied: "Copied",
+    done: (contact, when) => `We will send the meeting link to ${contact} before ${when}.`,
+    at: (when) => `${when}, Dubai time`,
   },
   ar: {
     title: "ديفيو · مواقع وتطبيقات وبرمجيات يعتمد عليها عملك",
@@ -230,19 +262,31 @@ const ui = {
     capLaunch: "ينطلق، ونبقى معك لنطوّره.",
     menuOpen: "فتح القائمة",
     menuClose: "إغلاق القائمة",
-    errName: "من فضلك اكتب اسمك.",
-    errEmailEmpty: "أضف بريدك الإلكتروني أو رقم جوالك لنتمكن من الرد.",
-    errEmail: "أدخل بريدًا إلكترونيًا أو رقم جوال صحيحًا.",
-    errPhone: "أدخل رقم جوال صحيحًا في {country}، مثل {example}.",
-    phOr: "أو",
-    otherCountry: "دولة أخرى",
-    errIntl: "ابدأ برمز الدولة، مثل \u200E+44 7400 123456.",
-    errService: "اختر الأقرب لما تحتاجه، أو «لست متأكداً بعد».",
-    errMessage: "جملة أو جملتان تساعدنا على الرد كما يجب.",
-    errForm: "من فضلك صحّح الحقول المظلّلة.",
-    busy: "جارٍ الإرسال…",
-    sent: "شكراً لك، وصلنا طلبك. سنرد عليك خلال 24 ساعة.",
-    failed: "تعذّر الإرسال الآن. راسلنا مباشرة على",
+    wkMore: "عرض المزيد",
+    wkLess: "عرض أقل",
+    wkPause: "إيقاف العرض التلقائي",
+    wkPlay: "تشغيل العرض التلقائي",
+    visit: "زُر الموقع",
+    film: "شاهد الفيلم (دقيقة)",
+    errName: "يرجى كتابة اسمك.",
+    errContact: "اكتب بريدًا إلكترونيًا أو رقم جوال صحيحًا.",
+    errNeed: "اختر ما تحتاجه.",
+    loading: "جارٍ تحميل المواعيد…",
+    taken: "تم حجز هذا الموعد للتو. يرجى اختيار موعد آخر.",
+    tooMany: "محاولات كثيرة، يرجى الانتظار قليلًا ثم المحاولة مرة أخرى.",
+    busy: "جارٍ الحجز…",
+    booked: "محجوز",
+    your: "بتوقيتك",
+    closed: "مغلق",
+    full: "محجوز بالكامل",
+    free: (n) => `${n} مواعيد متاحة`,
+    next: "أقرب موعد متاح:",
+    mine: "استشارتك:",
+    held: "الموعد الذي اخترته:",
+    copy: "نسخ",
+    copied: "تم النسخ",
+    done: (contact, when) => `سنرسل رابط الاجتماع إلى ${contact} قبل ${when}.`,
+    at: (when) => `${when} بتوقيت دبي`,
   },
 };
 
@@ -475,7 +519,9 @@ hero.addEventListener("pointerleave", () => {
 const filmDialog = document.getElementById("filmDialog");
 const filmVideo = document.getElementById("filmVideo");
 
-document.getElementById("filmOpen").addEventListener("click", () => {
+// the button sits in the work slider, which is rebuilt when the API answers, so listen on the document
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#filmOpen")) return;
   const src = `assets/work/tahselly/promo-${lang}.mp4`;
   if (filmVideo.getAttribute("src") !== src) {
     filmVideo.poster = `assets/work/tahselly/poster-${lang}.webp`;
@@ -641,203 +687,6 @@ window.matchMedia("(min-width: 961px)").addEventListener("change", (e) => {
   placeNavIndicator();
 });
 langListeners.push(() => setMenu(menuBtn.getAttribute("aria-expanded") === "true"));
-
-/* ---------- Contact form ----------
-   No backend yet: after validation the message opens in the visitor's
-   email app, addressed to Devio. Swap sendMessage() for a POST to the
-   Laravel API (/api/contact) when it exists. */
-const form = document.getElementById("contactForm");
-const note = document.getElementById("formNote");
-const submitBtn = document.getElementById("submitBtn");
-const serviceField = form.querySelector("fieldset.field");
-serviceField.setAttribute("aria-describedby", "service-error");
-
-// "Book a free consultation" buttons pre-pick that option, unless the visitor already chose one
-document.querySelectorAll('a[href="#contact"]').forEach((a) => {
-  if (!a.matches('[data-i18n="cta"]') && !a.querySelector('[data-i18n="cta"]')) return;
-  a.addEventListener("click", () => {
-    if (!form.querySelector('input[name="service"]:checked')) form.querySelector('input[value="Free consultation"]').checked = true;
-  });
-});
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-// the markets we serve: dial code, mobile number without the leading 0, and an example in that shape
-const countries = [
-  { id: "AE", en: "UAE", ar: "الإمارات", code: "971", mobile: /^5\d{8}$/, example: "50 123 4567" },
-  { id: "SA", en: "Saudi Arabia", ar: "السعودية", code: "966", mobile: /^5\d{8}$/, example: "50 123 4567" },
-  { id: "QA", en: "Qatar", ar: "قطر", code: "974", mobile: /^[3567]\d{7}$/, example: "3312 3456" },
-  { id: "KW", en: "Kuwait", ar: "الكويت", code: "965", mobile: /^[4569]\d{7}$/, example: "5012 3456" },
-  { id: "BH", en: "Bahrain", ar: "البحرين", code: "973", mobile: /^[36]\d{7}$/, example: "3600 1234" },
-  { id: "OM", en: "Oman", ar: "عُمان", code: "968", mobile: /^[79]\d{7}$/, example: "9212 3456" },
-  { id: "EG", en: "Egypt", ar: "مصر", code: "20", mobile: /^1[0125]\d{8}$/, example: "100 123 4567" },
-  { id: "SY", en: "Syria", ar: "سوريا", code: "963", mobile: /^9\d{8}$/, example: "944 123 456" },
-  // anywhere else: the visitor types the full international number
-  { id: "XX", code: "", mobile: /^\d{8,15}$/, example: "+44 7400 123456" },
-];
-const contactInput = form.elements.email;
-const countrySelect = form.elements.country;
-const countryOf = () => countries.find((c) => c.id === countrySelect.value) || countries[0];
-const looksLikePhone = (v) => /^[+\d(]/.test(v) && !v.includes("@");
-
-// "+971 50 123 4567", "00971501234567" or "050 123 4567" -> { country, number: "+971 501234567" } or null
-function parsePhone(v) {
-  if (!/^\+?[\d\s()-]+$/.test(v)) return null;
-  let digits = v.replace(/\D/g, "");
-  const international = /^(\+|00)/.test(v);
-  if (international) {
-    if (v.startsWith("00")) digits = digits.slice(2);
-    const known = countries.find((c) => c.code && digits.startsWith(c.code));
-    if (known) { countrySelect.value = known.id; digits = digits.slice(known.code.length); }
-    else countrySelect.value = "XX";
-  }
-  const country = countryOf();
-  if (country.code) digits = digits.replace(/^0/, ""); // local trunk 0
-  else if (!international) return null; // "Other" needs the country code typed in
-  return country.mobile.test(digits) ? `+${country.code}${country.code ? " " : ""}${digits}` : null;
-}
-
-function syncContact() {
-  countrySelect.hidden = !looksLikePhone(contactInput.value.trim());
-  contactInput.placeholder = `name@company.com ${t("phOr")} ${countryOf().example}`;
-}
-// "AE" -> the two regional-indicator letters that draw the UAE flag; "XX" (other) -> a globe
-const flagOf = (id) => (id === "XX" ? "\u{1F310}" : String.fromCodePoint(...[...id].map((ch) => 0x1f1a5 + ch.charCodeAt(0))));
-function fillCountries() {
-  const picked = countrySelect.value || "AE";
-  countrySelect.innerHTML = countries
-    .map((c) => `<option value="${c.id}">${flagOf(c.id)} ${c.code ? `${c[lang]} \u200E+${c.code}` : t("otherCountry")}</option>`)
-    .join("");
-  countrySelect.value = picked;
-  syncContact();
-}
-fillCountries();
-langListeners.push(fillCountries);
-contactInput.addEventListener("input", syncContact);
-countrySelect.addEventListener("change", () => { syncContact(); if (contactInput.value.trim()) validate("email"); });
-
-function contactError(v) {
-  if (!v) return t("errEmailEmpty");
-  if (!looksLikePhone(v)) return emailPattern.test(v) ? "" : t("errEmail");
-  if (parsePhone(v)) return "";
-  const c = countryOf();
-  return c.code
-    ? t("errPhone").replace("{country}", c[lang]).replace("{example}", `\u2066${c.example.replace(/ /g, "\u00a0")}\u2069`) // keep the number left-to-right inside Arabic
-    : t("errIntl");
-}
-
-const rules = {
-  name: (v) => (v ? "" : t("errName")),
-  email: contactError,
-  service: (v) => (v ? "" : t("errService")),
-  message: (v) => (v.length >= 10 ? "" : t("errMessage")),
-};
-const fieldNames = ["name", "email", "service", "message"];
-const fieldOf = (name) => (name === "service" ? serviceField : form.elements[name].closest(".field"));
-
-const valueOf = (name) => {
-  if (name === "service") return (form.querySelector('input[name="service"]:checked') || {}).value || "";
-  return form.elements[name].value.trim();
-};
-
-function validate(name) {
-  const message = rules[name](valueOf(name));
-  fieldOf(name).classList.toggle("has-error", Boolean(message));
-  if (name !== "service") form.elements[name].setAttribute("aria-invalid", String(Boolean(message)));
-  document.getElementById(`${name}-error`).textContent = message;
-  return !message;
-}
-
-["name", "email", "message"].forEach((name) => {
-  const input = form.elements[name];
-  input.addEventListener("blur", () => { if (input.value.trim()) validate(name); });
-  input.addEventListener("input", () => { if (input.closest(".field").classList.contains("has-error")) validate(name); });
-});
-form.querySelectorAll('input[name="service"]').forEach((r) => r.addEventListener("change", () => validate("service")));
-
-function setBusy(busy) {
-  form.setAttribute("aria-busy", String(busy));
-  submitBtn.disabled = busy;
-  submitBtn.setAttribute("aria-busy", String(busy));
-  const label = lang === "ar" ? ar.fSend : textNodes.find((n) => n.key === "fSend").en;
-  submitBtn.innerHTML = busy
-    ? `<span class="spinner" aria-hidden="true"></span><span class="btn-label">${t("busy")}</span>`
-    : `<span class="btn-label">${label}</span>`;
-  form.querySelectorAll("input, textarea, select").forEach((el) => {
-    if (el.type === "radio" || el.tagName === "SELECT") el.disabled = busy;
-    else el.readOnly = busy;
-  });
-}
-
-function shake(field) {
-  field.classList.remove("shake");
-  void field.offsetWidth; // restart the animation
-  field.classList.add("shake");
-}
-
-// Formspree form "Devio website" (static site, no backend); it emails each request to the
-// owner's inbox and keeps a copy in the Formspree dashboard.
-const formEndpoint = "https://formspree.io/f/mbgyjjvz";
-
-async function sendMessage(data) {
-  const phone = looksLikePhone(data.email) ? parsePhone(data.email) : null;
-  const res = await fetch(formEndpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    signal: AbortSignal.timeout(45000), // never leave the button spinning
-    body: JSON.stringify({
-      _subject: `Devio · New request: ${data.service}`,
-      _gotcha: form.elements._gotcha.value,
-      name: data.name,
-      // "email" is Formspree's reply-to field, so only send it when it is one
-      ...(phone ? { phone } : { email: data.email }),
-      service: data.service,
-      message: data.message,
-      language: lang,
-    }),
-  });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok || body.ok !== true) throw new Error((body.errors && body.errors[0] && body.errors[0].message) || res.status);
-}
-
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  if (submitBtn.disabled) return;
-
-  const results = fieldNames.map(validate);
-  if (results.includes(false)) {
-    fieldNames.forEach((name, i) => { if (!results[i]) shake(fieldOf(name)); });
-    note.textContent = t("errForm");
-    note.className = "form-note is-error";
-    const first = fieldNames[results.indexOf(false)];
-    (first === "service" ? form.querySelector('input[name="service"]') : form.elements[first]).focus();
-    return;
-  }
-
-  const data = { name: valueOf("name"), email: valueOf("email"), service: valueOf("service"), message: valueOf("message") };
-  note.textContent = "";
-  note.className = "form-note";
-  setBusy(true);
-  try {
-    await sendMessage(data);
-    form.reset();
-    syncContact();
-    note.className = "form-note is-success";
-    note.innerHTML = `<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${t("sent")}</span>`;
-  } catch (_) {
-    // keep what they typed, and give them a direct way to reach us
-    note.className = "form-note is-error";
-    note.innerHTML = `<span>${t("failed")} <a href="mailto:${contactEmail}" dir="ltr">${contactEmail}</a></span>`;
-  } finally {
-    setBusy(false);
-  }
-});
-
-// messages already on screen follow the language
-langListeners.push(() => {
-  fieldNames.forEach((name) => { if (fieldOf(name).classList.contains("has-error")) validate(name); });
-  note.textContent = "";
-  note.className = "form-note";
-});
 
 /* ---------- Background: signals travelling along the page grid ----------
    The grid itself is CSS (body::before, 64px). This canvas sits on it and sends short
