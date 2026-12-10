@@ -300,9 +300,8 @@
     (dlg.querySelector('.bk-day[aria-pressed="true"]') || dlg.querySelector(".bk-close")).focus({ preventScroll: true });
     loadAvail().then(refresh);
   }
-  // fresh availability arrived: update the hero line and, if the calendar is open, the calendar
+  // fresh availability arrived: if the calendar is open, update it
   function refresh() {
-    renderNext();
     if (!dlg.open) return;
     const step = dlg.dataset.step;
     if (failed && (step === "pick" || step === "form")) { show("down"); return; }
@@ -325,15 +324,11 @@
   dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
   dlg.querySelectorAll(".bk-close, .bk-done-btn").forEach((b) => b.addEventListener("click", close));
   document.addEventListener("click", (e) => {
-    const cta = e.target.closest('a.btn-primary[href="#contact"], .bk-quick');
+    const cta = e.target.closest('a.btn-primary[href="#contact"]');
     if (!cta || dlg.contains(cta)) return;
     e.preventDefault();
     setMenu(false);
     if (mine()) { open(); return; } // already booked: show their booking
-    if (cta.classList.contains("bk-quick")) {
-      const f = firstFree();
-      if (f) { picked = f.day; pickedTime = f.time; renderPicked(); }
-    }
     toForm(); // details first, then the calendar
   });
 
@@ -369,16 +364,6 @@
     zone.addEventListener("pointercancel", end);
   });
 
-  // under the hero Book button: the next free time (one tap holds it), or this device's booking
-  const quick = document.querySelector(".bk-quick");
-  function renderNext() {
-    const b = mine();
-    const f = firstFree();
-    quick.textContent = b ? `${t("mine")} ${whenOf(new Date(b.day), b.t)}`
-      : f ? `${t("next")} ${fmt(f.day, { weekday: "short", day: "numeric", month: "short" })}, ${f.time}` : "";
-    quick.parentElement.hidden = !quick.textContent;
-    quick.parentElement.classList.toggle("is-mine", !!b);
-  }
   // Contact: copy the email address; if the browser refuses, select it so a long-press or Ctrl+C works
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".ct-copy");
@@ -393,7 +378,6 @@
   });
 
   langListeners.push(() => {
-    renderNext();
     renderPicked();
     ctForm.querySelectorAll(".field-error:not([hidden])").forEach((err) => { err.textContent = t(err.dataset.key); });
     if (who && pickedTime) fillSummary();

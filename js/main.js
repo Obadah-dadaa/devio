@@ -24,7 +24,6 @@ const ar = {
   navWhy: "لماذا ديفيو",
   cta: "احجز استشارة مجانية",
 
-  heroKicker: "ديفيو ستوديو",
   heroTitle: "برمجيات <em>يعتمد عليها</em> عملك.",
   heroLead: "مواقع وتطبيقات جوال وأنظمة أعمال، يصمّمها ويبنيها فريق واحد، من الفكرة الأولى إلى يوم الإطلاق.",
   heroWork: "شاهد أعمالنا",
@@ -40,6 +39,16 @@ const ar = {
   hsBuild: "البناء",
   hsLaunch: "الإطلاق",
   statement: "نخطّط ونصمّم ونبني ونطلق. فريق واحد، معك في كل خطوة.",
+  g1T: "سعر ثابت وخطة واضحة",
+  g1P: "نتّفق عليهما كتابةً قبل أن يبدأ أي عمل.",
+  g2T: "توافق على كل شاشة",
+  g2P: "ترى التصميم وتعتمده قبل أن نبدأ البناء.",
+  g3T: "بالعربية والإنجليزية، للجوال والكمبيوتر",
+  g3P: "مبني على الطريقة التي يستخدمه بها عملاؤك فعلاً.",
+  g4T: "كل شيء ملكك",
+  g4P: "الكود وملفات التصميم والحسابات باسمك أنت.",
+  g5T: "نبقى معك بعد الإطلاق",
+  g5P: "إصلاحات وتحديثات متى احتجت إليها.",
 
   svcTitle: "ماذا نبني لك",
   svcLead: "اختر ما تحتاجه. كل مشروع يصمّمه ويبنيه ويختبره ويطلقه الفريق نفسه.",
@@ -49,6 +58,7 @@ const ar = {
   tabSoftware: "أنظمة لإدارة أعمالك",
   tabDesign: "تصميم سهل الاستخدام",
   tabBrand: "شعار وهوية بصرية",
+  tabAi: "ذكاء اصطناعي في عملك",
   siteH: "موقع يحوّل الزوّار إلى طلبات.",
   siteP: "واضح وسريع ويبعث على الثقة. يفهم الزائر ما تقدّمه خلال ثوانٍ ويعرف كيف يتواصل معك.",
   site1: "صفحات تحدّثها بنفسك دون الحاجة إلى مبرمج",
@@ -79,6 +89,11 @@ const ar = {
   brand1: "شعار بكل الصيغ التي ستحتاجها",
   brand2: "ألوان وخطوط تميّزك عن غيرك",
   brand3: "دليل هوية وقوالب للتواصل الاجتماعي والمطبوعات",
+  aiH: "دع الذكاء الاصطناعي يتولّى العمل المتكرّر.",
+  aiP: "مساعدون يردّون على عملائك ويقرؤون مستنداتك ويكتبون تقاريرك، داخل موقعك أو الأنظمة التي تستخدمها أصلاً.",
+  ai1: "مساعد يردّ على موقعك وواتساب، بالعربية والإنجليزية",
+  ai2: "فواتير وإيصالات ونماذج تُقرأ وتُحفظ لك",
+  ai3: "ملخصات يومية، وإجابات عن بياناتك أنت",
 
   procKicker: "طريقة العمل",
   procTitle: "أربع خطوات من الفكرة إلى الإطلاق",
@@ -179,7 +194,8 @@ const ar = {
   ctMsgOpt: "(اختياري)",
   ctNext: "تابع لاختيار الموعد",
   ctEmail: "البريد الإلكتروني",
-  ctChat: "افتح المحادثة",
+  ctChat: "محادثة",
+  ctCall: "اتصال",
   ctCopy: "نسخ",
 
   bkKicker: "استشارة مجانية · 30 دقيقة",
@@ -242,7 +258,6 @@ const ui = {
     closed: "Closed",
     full: "Fully booked",
     free: (n) => `${n} times free`,
-    next: "Next free time:",
     mine: "Your consultation:",
     held: "Time you picked:",
     copy: "Copy",
@@ -280,7 +295,6 @@ const ui = {
     closed: "مغلق",
     full: "محجوز بالكامل",
     free: (n) => `${n} مواعيد متاحة`,
-    next: "أقرب موعد متاح:",
     mine: "استشارتك:",
     held: "الموعد الذي اخترته:",
     copy: "نسخ",
@@ -409,6 +423,9 @@ function splitWords(el) {
 const splitNodes = [...document.querySelectorAll("[data-split]")];
 const statement = document.getElementById("statement");
 let statementWords = [];
+const promises = [...document.querySelectorAll(".statement [data-g]")];
+const promiseList = promises[0].parentElement;
+const promiseFill = document.querySelector(".g5-fill");
 langListeners.push(() => {
   splitNodes.forEach(splitWords);
   statementWords = [...statement.querySelectorAll(".w")];
@@ -539,11 +556,22 @@ filmDialog.addEventListener("close", () => filmVideo.pause());
 const svcTabs = [...document.querySelectorAll(".svc-tab")];
 const svcMarker = document.querySelector(".svc-marker");
 
+const svcSection = document.getElementById("services");
+const svcBox = document.querySelector(".svc");
+// wide and tall enough: the list stays in view and scrolling picks each service in turn
+const svcPinMq = window.matchMedia("(min-width: 921px) and (min-height: 700px)");
+const SVC_AUTO_MS = 4000;
+let svcMode = "";      // "pin" (scroll picks), "auto" (a timer picks) or "" (reduced motion: click only)
+let svcFill = 1;       // how far the active tab's bar has filled, 0 to 1
+let svcStopped = false; // the visitor picked one themselves: no more auto-advance
+let svcJump = null;     // scroll target while a click scrolls to its service
+
 function placeSvcMarker() {
   const tab = svcTabs.find((t) => t.getAttribute("aria-selected") === "true");
   if (!tab || !svcMarker) return;
   svcMarker.style.setProperty("--y", `${tab.offsetTop}px`);
-  svcMarker.style.setProperty("--h", tab.offsetHeight / 100);
+  svcMarker.style.setProperty("--h", (tab.offsetHeight / 100) * svcFill);
+  svcBox.style.setProperty("--p", svcFill);
 }
 
 function selectSvc(tab, { focus = false } = {}) {
@@ -571,8 +599,93 @@ function selectSvc(tab, { focus = false } = {}) {
   }
 }
 
+/* a click or key acts like before; on wide screens it also scrolls to that service's stretch of the page */
+function pickSvc(tab, opts) {
+  selectSvc(tab, opts);
+  if (svcMode === "pin") {
+    const r = svcSection.getBoundingClientRect();
+    const len = r.height - innerHeight;
+    svcJump = Math.round(r.top + scrollY + (len * (svcTabs.indexOf(tab) + 0.02)) / svcTabs.length);
+    svcFill = 0.02;
+    placeSvcMarker();
+    window.scrollTo({ top: svcJump, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    setTimeout(() => { svcJump = null; onSvcScroll(); }, 1200);
+  } else if (svcMode === "auto") {
+    svcStopped = true;
+    svcBox.classList.remove("is-timing");
+    svcFill = 1;
+    placeSvcMarker();
+  }
+}
+
+function onSvcScroll() {
+  if (svcMode !== "pin") return;
+  if (svcJump !== null) {
+    if (Math.abs(scrollY - svcJump) > 2) return;
+    svcJump = null;
+  }
+  const r = svcSection.getBoundingClientRect();
+  const at = Math.min(Math.max(-r.top / (r.height - innerHeight), 0), 0.9999) * svcTabs.length;
+  const tab = svcTabs[Math.floor(at)];
+  if (tab.getAttribute("aria-selected") !== "true") selectSvc(tab);
+  svcFill = at - Math.floor(at);
+  placeSvcMarker();
+}
+window.addEventListener("scroll", onSvcScroll, { passive: true });
+
+/* phones, tablets and short screens: while the section is in view, a timer moves to the next service */
+let svcSeen = false, svcT = 0, svcLast = 0, svcRaf = 0;
+const svcHold = new Set();
+function svcTick(now) {
+  svcRaf = 0;
+  if (svcMode !== "auto" || svcStopped || !svcSeen) return;
+  const dt = svcLast ? Math.min(now - svcLast, 100) : 0;
+  svcLast = now;
+  if (!svcHold.size && !document.hidden) {
+    svcT += dt;
+    if (svcT >= SVC_AUTO_MS) {
+      svcT = 0;
+      const i = svcTabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+      selectSvc(svcTabs[(i + 1) % svcTabs.length]);
+    }
+    svcFill = svcT / SVC_AUTO_MS;
+    placeSvcMarker();
+  }
+  svcRaf = requestAnimationFrame(svcTick);
+}
+function runSvcAuto() {
+  svcLast = 0;
+  if (!svcRaf && svcMode === "auto" && !svcStopped && svcSeen) svcRaf = requestAnimationFrame(svcTick);
+}
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([e]) => { svcSeen = e.isIntersecting; runSvcAuto(); }, { threshold: 0.35 }).observe(svcBox);
+}
+const holdOn = (why) => () => svcHold.add(why);
+const holdOff = (why) => () => { svcHold.delete(why); svcLast = 0; };
+svcBox.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") svcHold.add("hover"); });
+svcBox.addEventListener("pointerleave", holdOff("hover"));
+svcBox.addEventListener("focusin", holdOn("focus"));
+svcBox.addEventListener("focusout", (e) => { if (!svcBox.contains(e.relatedTarget)) holdOff("focus")(); });
+svcBox.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") svcHold.add("touch"); });
+["pointerup", "pointercancel"].forEach((t) => svcBox.addEventListener(t, holdOff("touch")));
+
+function setSvcMode() {
+  svcMode = reduceMotion.matches ? "" : svcPinMq.matches ? "pin" : "auto";
+  svcSection.classList.toggle("svc-pin", svcMode === "pin");
+  svcSection.style.setProperty("--n", svcTabs.length);
+  const timing = svcMode === "auto" && !svcStopped;
+  svcBox.classList.toggle("is-timing", timing);
+  svcFill = timing ? 0 : 1;
+  svcT = 0;
+  placeSvcMarker();
+  onSvcScroll();
+  runSvcAuto();
+}
+svcPinMq.addEventListener("change", setSvcMode);
+reduceMotion.addEventListener("change", setSvcMode);
+
 svcTabs.forEach((tab, i) => {
-  tab.addEventListener("click", () => selectSvc(tab));
+  tab.addEventListener("click", () => pickSvc(tab));
   tab.addEventListener("keydown", (e) => {
     const side = isRtl() ? -1 : 1;
     const keys = { ArrowDown: 1, ArrowUp: -1, ArrowRight: side, ArrowLeft: -side };
@@ -582,7 +695,7 @@ svcTabs.forEach((tab, i) => {
     if (e.key === "End") target = svcTabs[svcTabs.length - 1];
     if (target) {
       e.preventDefault();
-      selectSvc(target, { focus: true });
+      pickSvc(target, { focus: true });
     }
   });
 });
@@ -621,6 +734,11 @@ function scrollScenes(y) {
   const read = still ? 1 : clamp01((vh * 0.82 - box.top) / (vh * 0.42 + box.height));
   const lit = Math.round(read * statementWords.length);
   statementWords.forEach((w, i) => w.classList.toggle("on", i < lit));
+  // the promises beside it light in step while the royal line grows down
+  const list = promiseList.getBoundingClientRect();
+  const p = still ? 1 : clamp01((vh * 0.9 - list.top) / (vh * 0.3 + list.height * 0.6));
+  promises.forEach((li, i) => li.classList.toggle("on", p * promises.length > i + 0.4));
+  promiseFill.style.setProperty("--p", p.toFixed(3));
 }
 
 let scrollQueued = false;
@@ -798,7 +916,11 @@ fxRun();
 
 /* ---------- Footer: service links open that service, and the clock shows UAE time ---------- */
 document.querySelectorAll("[data-svc]").forEach((a) => {
-  a.addEventListener("click", () => selectSvc(document.getElementById(a.dataset.svc)));
+  a.addEventListener("click", (e) => {
+    const tab = document.getElementById(a.dataset.svc);
+    if (svcMode === "pin") e.preventDefault();
+    pickSvc(tab);
+  });
 });
 const clock = document.getElementById("clock");
 const clockFormat = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dubai", hour: "2-digit", minute: "2-digit" });
@@ -813,6 +935,7 @@ function relayout() {
   onScroll();
 }
 document.getElementById("year").textContent = new Date().getFullYear();
+setSvcMode();
 applyLang();
 observeReveal();
 playHero();
