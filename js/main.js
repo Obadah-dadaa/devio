@@ -21,7 +21,7 @@ const ar = {
   navServices: "خدماتنا",
   navProcess: "كيف نعمل",
   navWork: "أعمالنا",
-  navWhy: "لماذا ديفيو",
+  navWhy: "لماذا ديفيو سوليوشنز",
   cta: "احجز استشارة مجانية",
 
   heroTitle: "برمجيات <em>يعتمد عليها</em> عملك.",
