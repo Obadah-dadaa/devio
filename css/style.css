@@ -306,9 +306,9 @@ html:not(.js) .scroll-progress { display: none; }
 .bk-loud { gap: 10px; font-weight: 600; letter-spacing: -.005em; }
 .bk-loud .bk-cal-ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .nx-bar-cta { min-height: 48px; padding: 0 22px; font-size: .9375rem; }
-@media (min-width: 961px) { .site-nav > .btn { display: none; } }
-@media (max-width: 960px) { .nx-bar-cta { display: none; } }
-@media (min-width: 961px) and (max-width: 1240px) {
+@media (min-width: 1081px) { .site-nav > .btn { display: none; } }
+@media (max-width: 1080px) { .nx-bar-cta { display: none; } }
+@media (min-width: 1081px) and (max-width: 1240px) {
   .site-nav ul a { padding: 0 10px; }
   .nx-prefs .globe { display: none; }
   .nx-bar-cta .bk-cal-ic { display: none; }
@@ -1030,7 +1030,7 @@ html[lang="ar"] .hero-words .w { padding-block: .4em; margin-block: -.4em; }
   .svc-panels { position: static; }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   :root { --header-h: 64px; }
   .menu-btn { display: grid; }
   .site-nav {

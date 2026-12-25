@@ -800,7 +800,7 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("click", (e) => {
   if (!header.contains(e.target)) setMenu(false);
 });
-window.matchMedia("(min-width: 961px)").addEventListener("change", (e) => {
+window.matchMedia("(min-width: 1081px)").addEventListener("change", (e) => {
   if (e.matches) setMenu(false);
   placeNavIndicator();
 });
